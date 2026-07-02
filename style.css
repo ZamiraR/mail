@@ -346,3 +346,17 @@ footer.disclaimer{max-width:980px;margin:30px auto 10px;padding:0 20px;font-size
 .assess-error{
   background:#fde2e2;border:1px solid #e6a3a3;color:#8a2222;padding:10px 14px;border-radius:4px;font-size:12.5px;
 }
+
+/* ---------- interactive chat flow (items 4-5) ---------- */
+.msg-row.me{flex-direction:row-reverse;}
+.msg-row.me > div{display:flex;flex-direction:column;align-items:flex-end;}
+.msg-row.me .bubble{background:var(--chat-blue);color:#fff;}
+.msg-row.me .who{text-align:right;}
+.msg-row.typing .bubble{color:var(--muted);font-style:italic;background:#f2f5f9;}
+.choice-area{padding:12px 14px;background:var(--chat-blue-panel);border-top:1px solid #c9d9f2;margin-top:8px;}
+.choice-area .prompt-lbl{font-weight:700;font-size:12px;color:#1c3766;margin-bottom:8px;}
+.choice-chip{display:block;width:100%;text-align:left;background:#fff;border:1.5px solid #aec3e6;border-radius:8px;
+  padding:9px 12px;font-size:12.5px;margin-bottom:6px;cursor:pointer;font-family:inherit;line-height:1.45;}
+.choice-chip:hover{border-color:var(--chat-blue);background:#f2f7ff;}
+.chat-input-row{display:flex;gap:8px;align-items:flex-end;}
+.chat-input-row textarea{flex:1;border:1.5px solid #aec3e6;border-radius:8px;padding:8px 10px;font-size:13px;font-family:inherit;resize:none;min-height:46px;background:#fff;}

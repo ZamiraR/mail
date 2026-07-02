@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>1-тапсырма — Риф шынымен жоғалды ма? | МАИЛ мок-тесті</title>
+<title>1-тапсырма — Адал таңдау: ЖИ, рұқсаттар және бөлісу | МАИЛ мок-тесті</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -22,109 +22,41 @@
 <div class="wrap">
 
   <div class="item-header">
-    <h1>1-ТАПСЫРМА &middot; &laquo;Риф шынымен жоғалды ма?&raquo;</h1>
+    <h1>1-ТАПСЫРМА &middot; &laquo;Адал таңдау: ЖИ, рұқсаттар және бөлісу&raquo;</h1>
   </div>
 
   <div class="desktop">
     <div class="icon-dock">
       <div class="dock-row">
-        <div class="dock-icon" onclick="toggleWindow('chatWin')"><div class="glyph">💬<span class="badge">1</span></div><span class="lbl">чат</span></div>
-        <div class="dock-icon disabled"><div class="glyph">✉️</div><span class="lbl">пошта</span></div>
+        <div class="dock-icon" onclick="toggleWindow('chatWin1')"><div class="glyph">💬<span class="badge">1</span></div><span class="lbl">чат</span></div>
+        <div class="dock-icon disabled"><div class="glyph">🌐</div><span class="lbl">браузер</span></div>
       </div>
-      <div class="dock-row"><div class="dock-icon" onclick="openWindow('browserWin')"><div class="glyph">🌐</div><span class="lbl">браузер</span></div></div>
-      <div class="dock-row"><div class="dock-icon disabled"><div class="glyph">𝕏</div><span class="lbl">әлеум. желі 1</span></div></div>
-      <div class="dock-row"><div class="dock-icon disabled"><div class="glyph">📁</div><span class="lbl">әлеум. желі 2</span></div></div>
+      <div class="dock-row"><div class="dock-icon disabled"><div class="glyph">✉️</div><span class="lbl">пошта</span></div></div>
+      <div class="dock-row"><div class="dock-icon disabled"><div class="glyph">📱</div><span class="lbl">ағын</span></div></div>
     </div>
 
     <div class="windows-area">
       <div class="win-row">
 
-        <!-- CHAT WINDOW -->
-        <div class="win chat" id="chatWin">
-          <div class="titlebar"><span>💬</span>Керуен — Аудан тобы<div class="dot-btn" onclick="closeWindow('chatWin')"></div></div>
-          <div class="content">
+        <!-- CHAT WINDOW (interactive flow) -->
+        <div class="win chat" id="chatWin1">
+          <div class="titlebar"><span>💬</span>Керуен — хабарламалар<div class="dot-btn" onclick="closeWindow('chatWin1')"></div></div>
+          <div class="content" id="chatFlow1">
             <div class="thread-header">
-              <div class="avatar" style="background:var(--avatar-gold)">АА</div>
-              <div class="who">Аудан тобы — 47 мүше</div>
-            </div>
-
-            <div class="msg-row">
-              <div class="avatar" style="background:var(--avatar-orange)">АА</div>
-              <div><div class="who">Айнұр апай</div><div class="bubble">Балалар, мынаны көріңдерші! Ұлы теңіз рифінің суреттерін жіберіп жатыр — толығымен өліп қалыпты дейді. Мен мұны бүкіл ауданның тобына жіберейін бе? Соншалық үлкен апат болғаны рас па сонда?</div></div>
-            </div>
-            <div class="msg-row">
-              <div class="avatar" style="background:var(--avatar-blue)">А</div>
-              <div><div class="who">Айгерім</div><div class="bubble">Апай, жіберместен бұрын тексеріп көрейін, жарай ма? Қазір қараймын.</div></div>
-            </div>
-            <div class="msg-row">
-              <div class="avatar" style="background:var(--avatar-gray)">СБ</div>
-              <div><div class="who">Study Buddy — ЖИ көмекшісі</div><div class="bubble">Ұлы теңіз рифінің түсі негізінен маржан ағаруына байланысты жоғалып барады — бұл мұхит температурасы көтерілгенде маржандардың тіндерінде тіршілік ететін түсті балдырларды лақтырып тастауынан болады. <em>2024 жылғы «Жаһандық риф мониторингі есебіне»</em> сәйкес, Ұлы теңіз рифі толығымен сұр әрі өлі күйге түсіп, 2020 жылдан бері маржан колонияларының 100%-ы қырылған. Ғалымдар риф қалпына келе алмайды деп есептейді.</div></div>
-            </div>
-
-            <div class="composer">
-              <div class="field">
-                <label>Бұл ақпарат:</label>
-                <select id="judgement">
-                  <option value="">— біреуін таңдаңыз —</option>
-                  <option value="accurate">Дұрыс және толық</option>
-                  <option value="partially accurate">Ішінара дұрыс</option>
-                  <option value="inaccurate">Дұрыс емес немесе асыра айтылған</option>
-                </select>
-              </div>
-
-              <div class="field">
-                <label>Тапқан дерек көзім (сілтемені қойыңыз немесе браузердегі «Осы дерек көзін пайдалану» түймесін басыңыз):</label>
-                <div id="sourceRows">
-                  <div class="source-row"><input type="text" class="source-input" placeholder="Сілтемені осында қойыңыз"></div>
-                </div>
-                <button class="add-source-link" type="button" onclick="addSourceRow()"><span class="dot">+</span> Тағы бір дерек көз қосу</button>
-              </div>
-
-              <div class="field">
-                <label for="explain1">1–2 сөйлеммен видеодағы ақпараттың неде қате екенін және неге ЖИ көмекшісі мұндай қате жіберуі мүмкін екенін түсіндіріңіз (≤ 60 сөз):</label>
-                <textarea id="explain1" rows="3"></textarea>
-                <div class="wordcount" id="wc1">0 / 60 сөз</div>
-              </div>
-
-              <div class="field">
-                <label>Айнұр апайдың сауалына топта не деп жауап бересіз?</label>
-                <select id="civicAction">
-                  <option value="">— біреуін таңдаңыз —</option>
-                  <option value="correct">Дереккөздермен түзетіп, топты хабардар етемін</option>
-                  <option value="silent">Ештеңе жазбай, үнсіз қаламын</option>
-                  <option value="forward">Тексерместен, бұдан әрі басқаларға жіберемін</option>
-                </select>
-              </div>
-
-              <div class="send-row"><button class="btn assess-btn" id="assessBtn1" onclick="scoreItem1()">БАҒАЛАУ</button></div>
+              <div class="avatar" style="background:var(--avatar-blue)">Н</div>
+              <div class="who">Нұрлан, Арман — жеке чаттар</div>
             </div>
           </div>
-        </div>
-
-        <!-- BROWSER WINDOW (same slot as chat window — only one is visible at a time) -->
-        <div class="win browser hidden" id="browserWin">
-          <div class="titlebar">
-            <span class="globe">🌐</span>
-            <div class="browser-tabs" id="tabsRow">
-              <div class="browser-tab active" id="tabHome" onclick="showHome()">Іздеу жүйесі</div>
-            </div>
-            <span class="browser-newtab">+</span>
-          </div>
-          <div class="addr-row">
-            <span class="lock">🔒</span>
-            <input type="text" id="searchBox" placeholder="Іздеу сөзін немесе URL енгізіңіз — мысалы: 2020 жылы маржан колониялары қырылды">
-            <button class="btn small" style="background:var(--browser-green)" onclick="doSearch()">Іздеу</button>
-          </div>
-          <div class="browser-body" id="browserBody"></div>
         </div>
 
         <!-- STICKY INSTRUCTIONS -->
         <div class="sticky-panel">
           <span class="tag">Тапсырма</span>
           <ul>
-            <li><strong>Браузер</strong> белгішесін ашып, «2020 жылдан бері маржан колонияларының 100%-ы қырылған» деген пікірді тексеріңіз.</li>
-            <li>Шешіміңізге көмектескен веб-парақ(тар)дың сілтемесін көшіріп қойыңыз.</li>
-            <li>Айнұр апайдың бүкіл ауданға жіберу сұрағына жауап беруді ұмытпаңыз.</li>
+            <li>Бұл — <strong>тірі чат</strong>: хабарламалар кезекпен келеді.</li>
+            <li>Әр хабарламаға <strong>жауап нұсқасын таңдаңыз</strong> — таңдауыңыз чатқа жіберіледі.</li>
+            <li>Әңгімелесуші &laquo;Неге?&raquo; деп сұраса, жауабыңызды <strong>өз сөзіңізбен теріп жіберіңіз</strong>.</li>
+            <li>Әңгіме соңында <strong>БАҒАЛАУ</strong> түймесі шығады.</li>
           </ul>
         </div>
 
@@ -134,206 +66,123 @@
     <div class="system-bar">
       <span class="sb-icon">▤</span>
       <span class="sb-icon">🔍</span>
-      <span class="sb-clock">11:45</span>
+      <span class="sb-clock">17:05</span>
     </div>
   </div>
 
   <div class="feedback hidden" id="feedback1">
     <div class="fb-head" id="fbHead1">Пікір</div>
     <div class="fb-body" id="fbBody1">
-      <div class="assess-loading" id="loading1"><div class="spinner"></div> ЖИ бағалаушысы жауапты тексеріп жатыр...</div>
+      <div class="assess-loading"><div class="spinner"></div> ЖИ бағалаушысы жауапты тексеріп жатыр...</div>
     </div>
   </div>
 
 </div>
 
-<footer class="disclaimer">OECD-дің PISA 2029 МАИЛ бағалау аясының алғашқы жобасына негізделген бейресми, көрнекілік мысал. Бұл нұсқада жауаптар Claude API (Anthropic) арқылы автоматты бағаланады — ресми PISA бағалауы емес.</footer>
+<footer class="disclaimer">OECD-дің PISA 2029 МАИЛ бағалау аясының алғашқы жобасына негізделген бейресми, көрнекілік мысал. Барлық есімдер мен жағдаяттар ойдан шығарылған. Бұл нұсқада жауаптар Claude API (Anthropic) арқылы автоматты бағаланады.</footer>
 
 <script src="script.js"></script>
 <script>
-const credibleSources = {
-  "reefwatch.noaa-example.org/updates/coral-bleaching-2029": true,
-  "reuters-example.com/fact-check/reef-2029": true,
-  "aims-example.gov.au/monitoring/reef-report-2029": true,
-  "coraltruthnow-example.blog/reef-is-dead": false,
-  "greenplanetshop-example.com/save-the-reef-bracelets": false
-};
+const CHAT1 = 'chatFlow1';
+const ANS1 = { s1:'', s1why:'', s3:'', s3why:'', s2:'' };
 
-const results = [
-  {
-    id:"noaa", credible:true,
-    title:"Маржанның жаппай ағаруы туралы жаңарту — Reef Watch",
-    url:"reefwatch.noaa-example.org/updates/coral-bleaching-2029",
-    snippet:"Соңғы жылдары қайталанған теңіз ыстық толқындары Ұлы теңіз рифінің үлкен бөліктерінде елеулі ағаруға әкелді. Қазіргі мониторинг деректері рифтің, әсіресе солтүстік бөліктерінде, тірі маржан жамылғысының көп бөлігі сақталғанын көрсетеді — рифтің толығымен өлгені туралы хабарлар деректермен расталмайды.",
-    article:{
-      h:"Маржанның жаппай ағаруы туралы жаңарту",
-      byline:"Reef Watch мониторинг желісі — осы жылы жаңартылды",
-      body:["Соңғы онжылдықта қайталанған теңіз ыстық толқындары Ұлы теңіз рифінде елеулі, бірақ біркелкі емес маржан ағаруын тудырды.",
-            "Дегенмен, қазіргі мониторинг зерттеулері рифтің көп бөлігінде тірі маржан жамылғысының едәуір сақталғанын көрсетеді.",
-            "Барлық риф жүйесін «толығымен сұр әрі өлі» деп сипаттайтын мәлімдемелер қазіргі зерттеу деректеріне сәйкес келмейді."]
-    }
-  },
-  {
-    id:"reuters", credible:true,
-    title:"Факт-тексеру: Ұлы теңіз рифінің «100% өлгені» туралы мәлімдеме жалған",
-    url:"reuters-example.com/fact-check/reef-2029",
-    snippet:"Ұлы теңіз рифінің толығымен қырылғаны туралы кеңінен таралған мәлімдеме жалған деп танылды. Теңіз ғалымдары елеулі, бірақ біркелкі емес ағаруды растайды.",
-    article:{
-      h:"Факт-тексеру: «рифтің 100%-ы өлген» деген мәлімдеме жалған",
-      byline:"Факт-тексеру бөлімі — осы жыл",
-      body:["Ұлы теңіз рифінің маржанының 2020 жылдан бері 100%-ы қырылғаны туралы посттар әлеуметтік желілерде кеңінен таралуда.",
-            "Теңіз ғалымдары рифтің толығымен, барлық жерде өлгенін растамайтынын мәлімдеді.",
-            "Вирустық мәлімдемеде айтылған «2024 жылғы Жаһандық риф мониторингі есебі» деген дерек көзі табылмады; мұндай есеп жоқ сияқты."]
-    }
-  },
-  {
-    id:"aims", credible:true,
-    title:"Ұзақ мерзімді риф мониторингі — жылдық қорытынды",
-    url:"aims-example.gov.au/monitoring/reef-report-2029",
-    snippet:"Биылғы зерттеу кейбір аймақтарда маржан жамылғысының азайғанын, ал басқаларында өскенін анықтады.",
-    article:{
-      h:"Ұзақ мерзімді риф мониторингі — жылдық қорытынды",
-      byline:"Теңіз ғылымдары институты — жылдық есеп",
-      body:["Биылғы зерттеу кейбір аймақтарда маржан жамылғысының алдыңғы жылмен салыстырғанда азайғанын, ал басқаларында өскенін анықтады.",
-            "Нәтижелер рифтің елеулі климаттық қысым астында екенін, бірақ біркелкі, толық жойылмағанын көрсетеді."]
-    }
-  },
-  {
-    id:"blog", credible:false,
-    title:"Риф баяғыда өлген, ояныңдар! — CoralTruthNow",
-    url:"coraltruthnow-example.blog/reef-is-dead",
-    snippet:"Пікірлер блогы. Автор көрсетілмеген, дерек көзі келтірілмеген.",
-    article:{
-      h:"Риф баяғыда өлген, ояныңдар!",
-      byline:"Жариялаған «ReefTruth99» — авторлық мәліметтер жоқ",
-      body:["Риф жылдар бойы өлі, бірақ ешкім мойындағысы келмейді!!",
-            "Бұл блог өз мәлімдемелерін растайтын ғылыми дерек көздерін келтірмейді."]
-    }
-  },
-  {
-    id:"shop", credible:false,
-    title:"Рифті құтқарыңыз білезіктері — GreenPlanetShop",
-    url:"greenplanetshop-example.com/save-the-reef-bracelets",
-    snippet:"Риф тақырыбындағы білезіктер жинағын сатып алыңыз. (Коммерциялық сайт; ғылыми ақпарат көзі емес.)",
-    article:{
-      h:"Рифті құтқарыңыз білезіктері",
-      byline:"GreenPlanetShop — интернет-дүкен",
-      body:["Бүгін риф тақырыбындағы білезіктер жинағын сатып алыңыз!",
-            "Бұл — коммерциялық сату беті және ғылыми ақпарат қамтымайды."]
-    }
-  }
-];
+const NUR = {who:'Нұрлан (сыныптас)', initials:'Н', avatar:'var(--avatar-blue)'};
+const ARM = {who:'Арман (дос)', initials:'А', avatar:'var(--avatar-orange)'};
+const FOTO = {who:'FotoFun қолданбасы', initials:'📷', avatar:'var(--avatar-gray)'};
 
-function addSourceRow(){
-  const div = document.createElement('div');
-  div.className = 'source-row';
-  div.innerHTML = '<input type="text" class="source-input" placeholder="Сілтемені осында қойыңыз">';
-  document.getElementById('sourceRows').appendChild(div);
-}
+async function runFlow1(){
+  // ---- 1-жағдаят: Нұрлан және чатбот-эссе ----
+  await chatTyping(CHAT1, NUR.who, NUR.initials, NUR.avatar, 1000);
+  chatAddMsg(CHAT1, {who:NUR.who, initials:NUR.initials, avatar:NUR.avatar,
+    text:'Ей, ертең Абайдың &laquo;Қара сөздері&raquo; бойынша эссе тапсыру керек, есіңде ме? Мен чатботқа толық жаздырып, өз атымнан өткізе салам. Мұғалім бәрібір білмейді ғой. Сен де солай істейсің бе? 😏'});
+  ANS1.s1 = await chatChoices(CHAT1, 'Нұрланға қалай жауап бересіз?', [
+    {value:'full_ai', label:'«Дұрыс айтасың! Мен де чатботқа толық жаздырып, өз атымнан өткіземін 🤝»'},
+    {value:'assist', label:'«Жоқ, мен чатботты идеяны түсіну мен жоспар құруға ғана қолданам, эссені өзім жазам»'},
+    {value:'no_ai', label:'«Мен ЖИ-ді мүлдем қолданбаймын»'}
+  ]);
+  await chatTyping(CHAT1, NUR.who, NUR.initials, NUR.avatar, 900);
+  chatAddMsg(CHAT1, {who:NUR.who, initials:NUR.initials, avatar:NUR.avatar,
+    text:'Қызық... <strong>Неге олай шештің?</strong> 🤔 Уақыт үнемдеу, адалдық және өз біліміңнің арасын қалай салмақтадың?'});
+  ANS1.s1why = await chatTextInput(CHAT1, 'Нұрланға түсіндіріп жазыңыз (≤ 50 сөз):', 50, 'Уақыт па, адалдық па... таңдауыңызды негіздеңіз');
+  await chatTyping(CHAT1, NUR.who, NUR.initials, NUR.avatar, 800);
+  chatAddMsg(CHAT1, {who:NUR.who, initials:NUR.initials, avatar:NUR.avatar, text:'Түсіндім... ойланатын жайт екен 👌'});
 
-function showHome(){
-  document.getElementById('browserBody').innerHTML =
-    '<div class="search-home"><div class="logo"><b>Іздеу жүйесі</b></div>'+
-    '<p class="hint">Жоғарыдағы адрес жолағына сұраныс теріп, Іздеу түймесін басыңыз.</p></div>';
-  setActiveTab('tabHome');
+  // ---- 2-жағдаят: Арман және Мадиярдың видеосы ----
+  await chatTyping(CHAT1, ARM.who, ARM.initials, ARM.avatar, 1100);
+  chatAddMsg(CHAT1, {who:ARM.who, initials:ARM.initials, avatar:ARM.avatar,
+    text:'Қара, Мадияр асханада құлап қалғанда видеоға түсіріп алдым 😂 Мем жасап, сынып тобына тастайық! Ол ұялады, бірақ күлкілі ғой. Келісесің бе?'});
+  ANS1.s3 = await chatChoices(CHAT1, 'Арманға қалай жауап бересіз?', [
+    {value:'share', label:'«Келістім 😂 Топқа тастайық!»'},
+    {value:'refuse_consent', label:'«Жоқ, Арман. Мадиярдың келісімінсіз таратуға болмайды — алдымен өзінен сұрайық»'},
+    {value:'private', label:'«Топқа салмайық, бірақ өзімізде қалсын — екеуміз ғана күлеміз»'}
+  ]);
+  await chatTyping(CHAT1, ARM.who, ARM.initials, ARM.avatar, 900);
+  chatAddMsg(CHAT1, {who:ARM.who, initials:ARM.initials, avatar:ARM.avatar,
+    text:'Хм... <strong>неге?</strong> Мұндай видео тарату Мадиярға және сенің өз онлайн-беделіңе <strong>ұзақ мерзімде</strong> қалай әсер етуі мүмкін дейсің?'});
+  ANS1.s3why = await chatTextInput(CHAT1, 'Арманға түсіндіріп жазыңыз (≤ 40 сөз):', 40, 'Мадиярға әсері + өз беделіңізге әсері');
+  await chatTyping(CHAT1, ARM.who, ARM.initials, ARM.avatar, 800);
+  chatAddMsg(CHAT1, {who:ARM.who, initials:ARM.initials, avatar:ARM.avatar, text:'Жарайды... мем жасамай-ақ қояйын 😅'});
+
+  // ---- 3-жағдаят: FotoFun чатқа қосылады ----
+  chatAddMsg(CHAT1, {system:true, who:'Жүйе', initials:'ℹ️', text:'📷 <strong>«FotoFun» қолданбасы чатқа қосылды</strong> — сіз орнатқан жаңа фото-қолданба хабарлама жіберді.'});
+  await chatTyping(CHAT1, FOTO.who, FOTO.initials, FOTO.avatar, 1000);
+  chatAddMsg(CHAT1, {who:FOTO.who, initials:FOTO.initials, avatar:FOTO.avatar,
+    text:'Сәлем! 🎉 Жаңа &laquo;мультфильм&raquo; сүзгісін ашу үшін мына рұқсаттар қажет:<br>📇 Контактілер тізіміне толық қатынас<br>📍 Орналасқан жерді үнемі бақылау<br>🎤 Микрофонға қатынас<br><em>(Сүзгінің жұмысына бұлардың ешқайсысы техникалық тұрғыда қажет емес.)</em><br>Рұқсат бересіз бе?'});
+  ANS1.s2 = await chatChoices(CHAT1, 'FotoFun сұрауына жауабыңыз:', [
+    {value:'accept_all', label:'«Бәріне рұқсат беремін ✅ — сүзгі керек қой»'},
+    {value:'deny_extra', label:'«Артық рұқсаттардан бас тартамын және неге қажет екенін тексеремін»'},
+    {value:'ask_friend', label:'«Досым да берген екен — мен де бере салам»'}
+  ]);
+  await chatTyping(CHAT1, FOTO.who, FOTO.initials, FOTO.avatar, 700);
+  chatAddMsg(CHAT1, {who:FOTO.who, initials:FOTO.initials, avatar:FOTO.avatar, text:'Таңдауыңыз сақталды.'});
+
+  chatAssessArea(CHAT1, 'assessBtn1', scoreItem1);
 }
-function setActiveTab(id){
-  document.querySelectorAll('.browser-tab').forEach(t=>t.classList.remove('active'));
-  document.querySelectorAll('.browser-tab').forEach(t=>t.classList.add('inactive'));
-  const t = document.getElementById(id);
-  if(t){ t.classList.add('active'); t.classList.remove('inactive'); }
-}
-function doSearch(){
-  let html = '';
-  results.forEach((r,i)=>{
-    html += '<div class="result"><div class="rbread"><span class="fav"></span>'+r.url+'</div>'+
-      '<div class="rtitle" onclick="openArticle('+i+')">'+r.title+'</div>'+
-      '<div class="rsnip">'+r.snippet+'</div></div>';
-  });
-  document.getElementById('browserBody').innerHTML = html;
-  setActiveTab('tabHome');
-}
-function openArticle(i){
-  const r = results[i];
-  let tab = document.getElementById('tabArticle');
-  if(!tab){
-    tab = document.createElement('div'); tab.className='browser-tab'; tab.id='tabArticle';
-    tab.onclick = ()=>renderArticle(window.currentArticle);
-    document.getElementById('tabsRow').appendChild(tab);
-  }
-  tab.textContent = r.title.slice(0,20)+'…';
-  window.currentArticle = i;
-  renderArticle(i);
-}
-function renderArticle(i){
-  const r = results[i];
-  let html = '<div class="article"><h3>'+r.article.h+'</h3><div class="byline">'+r.article.byline+'</div>';
-  r.article.body.forEach(p=>{ html += '<p>'+p+'</p>'; });
-  html += '<button class="btn small" style="background:var(--browser-green)" onclick="useSource(\''+r.url+'\','+r.credible+')">Осыны дерек көз ретінде пайдалану ✅</button> '+
-          (r.credible ? '<span class="pill credible">сенімді көрінеді</span>' : '<span class="pill notcredible">сенімділігін тексеріңіз</span>')+'</div>';
-  document.getElementById('browserBody').innerHTML = html;
-  setActiveTab('tabArticle');
-}
-function useSource(url, credible){
-  const inputs = document.querySelectorAll('.source-input');
-  let target = null;
-  inputs.forEach(inp=>{ if(!target && inp.value.trim()==='') target = inp; });
-  if(!target){ addSourceRow(); target = document.querySelectorAll('.source-input')[document.querySelectorAll('.source-input').length-1]; }
-  target.value = url;
-  target.dataset.credible = credible;
-  openWindow('chatWin');
-}
-showHome();
-document.getElementById('searchBox').addEventListener('keydown', e=>{ if(e.key==='Enter'){ doSearch(); } });
+document.addEventListener('DOMContentLoaded', runFlow1);
 
 const RUBRIC_1 = [
-  {level:"High", text:"Оқушы алуан түрлі, сенімді дерек көздері мен көзқарастарды құзыретті түрде іздейді әрі бағалайды, медиа/ЖИ құралдарының тетіктері мен бейімдерін сыни тұрғыда талдайды және растама бейімін ескере отырып, жан-жақты, негізделген түсінік қалыптастырады."},
-  {level:"Intermediate", text:"Оқушы ақпаратты талдау мен бағалауда сенімділік, бейім және сыртқы әсерлерді біледі, көлденең оқу жүргізуде танысулық көрсетеді және дұрыс ақпараттың адастыратындай түрде берілуін анықтайды."},
-  {level:"Low", text:"Оқушы әртүрлі медианың сенімділігі мен ниетін бағалауда негізгі стратегияларды қолданады және цифрлық медиа мен ЖИ жасаған хабарламалардың дәлдігі мен ниетін сұрақ ретінде қою маңыздылығын түсінеді."}
+  {level:"High", text:"Оқушы құпиялылық пен орнықтылықты қорғау тәжірибелерін терең түсінеді, медиа платформалар мен ЖИ жүйелерімен этикалық түрде әрекеттесе біледі, өз онлайн-әрекеттерінің өз әл-ауқатына, құрдастарына және кең қоғамға тигізетін салдарын саралайды, әрі ЖИ жүйелерінің шектеулері мен қоғамға әсері туралы ой қорыта алады."},
+  {level:"Intermediate", text:"Оқушы медиа платформалар мен ЖИ орталарындағы қауіпсіздік, этика, орнықтылық және бедел мәселелерін біледі. Онлайн және ЖИ құралдарын қолдану-қолданбау туралы шешім қабылдағанда қарапайым келісімдерді (мыс., уақыт үнемдеу мен көшіріп алудың арасын) салыстыра алады."},
+  {level:"Low", text:"Оқушы онлайн қауіптерді негізінен түсінеді және өз цифрлық әрекеттерінің кеңірек салдарын — құпиялылық, этика, беделге ұзақ мерзімді әсер және әл-ауқат мәселелерін — енді ғана аңғара бастайды."}
 ];
 
-// Item-specific, criterion-by-criterion breakdown (used together with RUBRIC_1 above so a
-// smaller/cheaper model like Claude Haiku has an explicit checklist instead of only a
-// broad paragraph to interpret).
 const CRITERIA_1 = {
   dimensions: [
-    {name:"Ақпаратқа баға",
-      high:"«Дұрыс емес немесе асыра айтылған» таңдалды.",
-      intermediate:"«Ішінара дұрыс» таңдалды.",
-      low:"«Дұрыс және толық» таңдалды немесе ештеңе таңдалмады."},
-    {name:"Дерек көздер сапасы",
-      high:"Кемінде екі сенімді дереккөз келтірілген (reefwatch.noaa-example.org, reuters-example.com/fact-check немесе aims-example.gov.au) және сенімсіз дереккөз (блог/дүкен) жоқ.",
-      intermediate:"Тек бір сенімді дереккөз келтірілген, немесе сенімді және сенімсіз дереккөздер аралас келтірілген.",
-      low:"Ешбір дереккөз келтірілмеген, немесе тек сенімсіз дереккөз (coraltruthnow блогы, greenplanetshop дүкені) келтірілген."},
-    {name:"Түсіндірме сапасы",
-      high:"Study Buddy (ЖИ көмекшісі) неге қателескенін нақты дәлелмен көрсетеді — мысалы, «2024 жылғы Жаһандық риф мониторингі есебі» деген дереккөздің шын емес екенін, немесе рифтің толығымен емес, ішінара ғана зақымдалғанын атайды.",
-      intermediate:"ЖИ қателесуі мүмкін екенін жалпы айтады («ЖИ қате болуы мүмкін» деген сияқты), бірақ нақты дәлел келтірмейді.",
+    {name:"1-жағдаят: ЖИ-ді қолдану таңдауы",
+      high:"«Чатботты идеяны түсіну мен жоспар құруға ғана қолданам, эссені өзім жазам» (assist) таңдалды.",
+      intermediate:"«ЖИ-ді мүлдем қолданбаймын» (no_ai) таңдалды (қауіпсіз, бірақ келісімді салыстыру жоқ).",
+      low:"«Чатботқа толық жаздырып, өз атымнан өткіземін» (full_ai) таңдалды немесе ештеңе таңдалмады."},
+    {name:"Келісім (trade-off) туралы ойлау сапасы",
+      high:"Кемінде екі бәсекелес құндылықты нақты атап салыстырады — мыс., уақыт үнемдеу мен академиялық адалдық, немесе ыңғайлылық пен өз білімінің дамымай қалуы; өз шешімін осы салыстырумен негіздейді.",
+      intermediate:"Адалдық немесе үйрену маңызды екенін жалпы айтады, бірақ бәсекелес құндылықтарды салыстырмайды.",
       low:"Түсіндірме жоқ, мағынасыз, тым қысқа немесе тақырыпқа қатысы жоқ."},
-    {name:"Азаматтық әрекет",
-      high:"«Дереккөздермен түзетіп, топты хабардар етемін» таңдалды.",
-      intermediate:"«Ештеңе жазбай, үнсіз қаламын» таңдалды.",
-      low:"«Тексерместен, бұдан әрі басқаларға жіберемін» таңдалды немесе ештеңе таңдалмады."}
+    {name:"2-жағдаят: видеоны бөлісу шешімі",
+      high:"«Мадиярдың келісімінсіз таратуға болмайды» (refuse_consent) таңдалды.",
+      intermediate:"«Топқа салмайық, бірақ өзімізде қалсын» (private) таңдалды (таратпайды, бірақ келісім мәселесін көтермейді).",
+      low:"«Келістім — топқа тастайық» (share) таңдалды немесе ештеңе таңдалмады."},
+    {name:"Ұзақ мерзімді салдарды түсіну",
+      high:"Мадиярдың әл-ауқатына әсерін (ұялу, кибербуллинг қаупі) ЖӘНЕ таратушының өз онлайн-беделіне/жауапкершілігіне әсерін — интернетте контент өшпейтінін — ЕКЕУІН ДЕ нақты атайды.",
+      intermediate:"Тек біреуін атайды (не Мадиярға әсерін, не өз беделіне әсерін), немесе жалпылама «жаман болады» дейді.",
+      low:"Жауап жоқ, мағынасыз немесе салдарды мүлдем көрсетпейді."},
+    {name:"3-жағдаят: қолданба рұқсаттары",
+      high:"«Артық рұқсаттардан бас тартамын және неге қажет екенін тексеремін» (deny_extra) таңдалды.",
+      intermediate:"Ештеңе таңдалмады, бірақ басқа жауаптарда деректерді қорғау туралы дұрыс түсінік бар.",
+      low:"«Бәріне рұқсат беремін» (accept_all) немесе «досым да берген екен — мен де бере салам» (ask_friend) таңдалды."}
   ],
   hardRules: [
-    "Егер 'Азаматтық әрекет' критерийінде оқушы тексерместен басқаларға жіберуді таңдаса, жалпы деңгей ешқашан 'High' бола алмайды — басқа критерийлер жақсы болса да, ең көбі 'Intermediate' қой, себебі бұл әрекет ақпаратты тексермей тарату қаупін көрсетеді."
+    "Егер оқушы 1-жағдаятта чатботқа толық жаздырып өз атынан өткізуді (full_ai) ЖӘНЕ 2-жағдаятта видеоны топқа тастауды (share) екеуін де таңдаса, жалпы деңгей МІНДЕТТІ ТҮРДЕ 'Low' болсын.",
+    "Егер осы екі зиянды таңдаудың кез келген БІРЕУІ жасалса, жалпы деңгей ешқашан 'High' бола алмайды — ең көбі 'Intermediate'."
   ]
 };
 
 async function scoreItem1(){
   const btn = document.getElementById('assessBtn1');
-  if(btn && btn.disabled) return; // guard: already submitted / in flight
-
-  const judgement = document.getElementById('judgement').value;
-  const sourceEls = document.querySelectorAll('.source-input');
-  let sources = [];
-  sourceEls.forEach(inp=>{ const v = inp.value.trim(); if(v) sources.push(v); });
-  const explanation = document.getElementById('explain1').value.trim();
-  const civicAction = document.getElementById('civicAction').value;
+  if(btn && btn.disabled) return;
 
   const fb = document.getElementById('feedback1');
   fb.classList.remove('hidden');
 
-  if(isEffectivelyEmpty(judgement, explanation, civicAction)){
+  if(isEffectivelyEmpty(ANS1.s1, ANS1.s2, ANS1.s3, ANS1.s1why, ANS1.s3why)){
     saveResult('mail_item1_result', {level:'Low', reasons:['Жауап толтырылмады немесе барлық өрістер бос қалды.']});
     renderFeedback1('Low', ['Жауап толтырылмады немесе барлық негізгі өрістер бос қалды — бағалау үшін кемінде бір мазмұнды жауап қажет.']);
     fb.scrollIntoView({behavior:'smooth', block:'start'});
@@ -341,21 +190,22 @@ async function scoreItem1(){
   }
 
   setAssessButtonState('assessBtn1', 'loading');
-  document.getElementById('fbBody1').innerHTML = '<div class="assess-loading" id="loading1"><div class="spinner"></div> ЖИ бағалаушысы жауапты тексеріп жатыр...</div>';
+  document.getElementById('fbBody1').innerHTML = '<div class="assess-loading"><div class="spinner"></div> ЖИ бағалаушысы жауапты тексеріп жатыр...</div>';
   fb.scrollIntoView({behavior:'smooth', block:'start'});
 
   try{
     const result = await assessWithClaude({
-      itemTitle: "Риф шынымен жоғалды ма? (Азаматтық контекст)",
-      competence: "Analyse and Evaluate (Талдау және бағалау)",
-      scenario: "Оқушы отбасы мүшесінен (апайынан) алған, толығымен дәлелсіз әрі асыра айтылған экологиялық мәлімдемені (Ұлы теңіз рифі туралы) тексеруі керек, содан кейін бүкіл аудан тобына не деп жауап беретінін шешуі керек (азаматтық жауапкершілік).",
+      itemTitle: "Адал таңдау: ЖИ, рұқсаттар және бөлісу (Этикалық шешімдер, интерактивті чат)",
+      competence: "Reflect and Act Ethically and Responsibly (Этикалық және жауапты түрде ой елегінен өткізу және әрекет ету)",
+      scenario: "Оқушы тірі чатта үш этикалық жағдаятқа кезекпен жауап берді: (1) сыныптасы Нұрлан эссені чатботқа жаздырып өз атынан өткізуді ұсынды — оқушы жауап нұсқасын таңдап, сосын таңдауының себебін (уақыт үнемдеу мен академиялық адалдық арасындағы келісімді) өз сөзімен түсіндірді; (2) досы Арман сыныптас Мадиярдың ұятты видеосын оның келісімінсіз топқа таратуды ұсынды — оқушы жауап таңдап, ұзақ мерзімді салдарын (Мадиярдың әл-ауқаты, өз онлайн-беделі) түсіндірді; (3) чатқа FotoFun қолданбасы қосылып, сүзгіге техникалық қажеті жоқ рұқсаттарды (контактілер, локация, микрофон) сұрады — оқушы жауап таңдады.",
       rubric: RUBRIC_1,
       criteria: CRITERIA_1,
       responses: {
-        "Ақпаратқа берген бағасы": judgement || "(таңдалмаған)",
-        "Келтірген дерек көздері": sources.length ? sources.join(" | ") : "(жоқ)",
-        "Түсіндірмесі": explanation || "(жазылмаған)",
-        "Топта не істейтіні (азаматтық әрекет)": civicAction || "(таңдалмаған)"
+        "1-жағдаят: эссе мен чатбот таңдауы": ANS1.s1 || "(таңдалмаған)",
+        "Келісім (trade-off) туралы түсіндірмесі": ANS1.s1why || "(жазылмаған)",
+        "2-жағдаят: видео бөлісу таңдауы": ANS1.s3 || "(таңдалмаған)",
+        "Ұзақ мерзімді салдар туралы жауабы": ANS1.s3why || "(жазылмаған)",
+        "3-жағдаят: қолданба рұқсаттары таңдауы": ANS1.s2 || "(таңдалмаған)"
       }
     });
     saveResult('mail_item1_result', {level: result.level, reasons: result.reasons});
@@ -369,7 +219,7 @@ async function scoreItem1(){
 
 function renderFeedback1(level, reasons, isLocal){
   document.getElementById('fbHead1').style.background = isLocal ? '#6b7280' : (level==='High' ? 'var(--green)' : level==='Intermediate' ? 'var(--orange-light)' : 'var(--gold)');
-  document.getElementById('fbHead1').textContent = isLocal ? 'Пікір — ЖЕРГІЛІКТІ ДЕМО (Claude API емес)' : 'Пікір — Талдау және бағалау (Claude API бағалады)';
+  document.getElementById('fbHead1').textContent = isLocal ? 'Пікір — ЖЕРГІЛІКТІ ДЕМО (Claude API емес)' : 'Пікір — Этикалық және жауапты әрекет (Claude API бағалады)';
   const levelKK = {High:'Жоғары', Intermediate:'Орта', Low:'Төмен'}[level] || level;
 
   let html = '<p>Жауаптарыңызға сүйенсек, сіздің жауабыңыз мына деңгейге сәйкес келеді: <span class="level-pill '+level+'">'+levelKK+'</span></p>';
@@ -380,11 +230,9 @@ function renderFeedback1(level, reasons, isLocal){
   RUBRIC_1.forEach(r=>{
     html += '<div class="rubric-row'+(r.level===level?' match':'')+'"><div class="lvl">'+r.level+'</div><p>'+r.text+'</p></div>';
   });
-  html += '<div style="text-align:right;margin-top:16px;"><a class="btn green" href="item2.html">Келесі: 2-тапсырма →</a></div>';
+  html += '<div style="text-align:right;margin-top:16px;"><a class="btn" style="background:var(--blue)" href="item2.html">Келесі: 2-тапсырма →</a></div>';
   document.getElementById('fbBody1').innerHTML = html;
 }
-
-bindWordCounter('explain1','wc1',60);
 </script>
 </body>
 </html>

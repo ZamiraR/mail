@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>2-тапсырма — Тез ақша табу: шын ба, алаяқтық па? | МАИЛ мок-тесті</title>
+<title>2-тапсырма — Топтық жоба: бір чат, бір команда | МАИЛ мок-тесті</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -22,142 +22,42 @@
 <div class="wrap">
 
   <div class="item-header">
-    <h1>2-ТАПСЫРМА &middot; &laquo;Тез ақша табу: шын ба, алаяқтық па?&raquo;</h1>
+    <h1>2-ТАПСЫРМА &middot; &laquo;Топтық жоба: бір чат, бір команда&raquo;</h1>
   </div>
 
   <div class="desktop">
     <div class="icon-dock">
       <div class="dock-row">
-        <div class="dock-icon" onclick="toggleWindow('feedWin')"><div class="glyph">📱<span class="badge">1</span></div><span class="lbl">Ағын</span></div>
-        <div class="dock-icon" onclick="openWindow('browserWin')"><div class="glyph">🌐</div><span class="lbl">браузер</span></div>
+        <div class="dock-icon" onclick="toggleWindow('projWin')"><div class="glyph">💬<span class="badge">1</span></div><span class="lbl">Class Connect</span></div>
+        <div class="dock-icon disabled"><div class="glyph">🌐</div><span class="lbl">браузер</span></div>
       </div>
+      <div class="dock-row"><div class="dock-icon disabled"><div class="glyph">📁</div><span class="lbl">файлдар</span></div></div>
       <div class="dock-row"><div class="dock-icon disabled"><div class="glyph">✉️</div><span class="lbl">пошта</span></div></div>
-      <div class="dock-row"><div class="dock-icon disabled"><div class="glyph">💬</div><span class="lbl">чат</span></div></div>
     </div>
 
     <div class="windows-area">
       <div class="win-row">
 
-        <!-- SOCIAL FEED WINDOW -->
-        <div class="win app hue-orange" id="feedWin">
-          <div class="titlebar"><span>📱</span>Ағын — Ерасылдан хабарлама<div class="dot-btn" onclick="closeWindow('feedWin')"></div></div>
-          <div class="content">
-            <div class="msg-row">
-              <div class="avatar" style="background:var(--avatar-blue)">Е</div>
-              <div><div class="who">Ерасыл</div><div class="bubble">Мынаны көрдің бе?! Осылай істесем, мен де көп ақша табам ба деп ойлап тұрмын 👀</div></div>
-            </div>
-
-            <div style="position:relative;max-width:260px;margin:12px 0 16px;border:2px solid #ecdccb;border-radius:6px;overflow:hidden;">
-              <svg viewBox="0 0 260 190" width="100%" height="190" style="display:block;background:linear-gradient(135deg,#3a4a6b,#22304a);">
-                <defs><filter id="blur1"><feGaussianBlur stdDeviation="0.6"/></filter></defs>
-                <text x="20" y="172" font-size="16" fill="#ffffff22">$</text>
-                <text x="232" y="38" font-size="13" fill="#ffffff22">$</text>
-                <text x="90" y="18" font-size="11" fill="#ffffff22">$</text>
-                <rect x="6" y="6" width="150" height="16" rx="8" fill="#000a"/>
-                <text x="14" y="17" font-size="9" fill="#fff">@sanzhar_tileuov</text>
-
-                <!-- selfie face -->
-                <path d="M104 78 Q140 50 176 78 L176 92 Q140 68 104 92 Z" fill="#241a12"/>
-                <circle cx="140" cy="95" r="38" fill="#e3b58c"/>
-                <circle cx="126" cy="92" r="3.2" fill="#241a12"/>
-                <circle cx="154" cy="92" r="3.2" fill="#241a12"/>
-                <path d="M132 112 Q140 117 148 112" stroke="#7a4a30" stroke-width="2" fill="none"/>
-
-                <!-- LEFT ear: plain stud -->
-                <circle cx="105" cy="108" r="3.5" fill="#e8c34a" stroke="#a8842a" stroke-width="1"/>
-                <!-- RIGHT ear: mismatched dangly hoop — clue 1 -->
-                <ellipse cx="175" cy="120" rx="8" ry="13" fill="none" stroke="#e8c34a" stroke-width="3"/>
-
-                <!-- selfie phone, screen shows blurry/garbled digits — clue 2 -->
-                <rect x="106" y="150" width="44" height="34" rx="5" fill="#111820" stroke="#4a5568" stroke-width="2"/>
-                <rect x="110" y="154" width="36" height="22" rx="2" fill="#0d2a1c"/>
-                <text x="128" y="169" font-size="12" fill="#7CFC9A" text-anchor="middle" opacity=".85" filter="url(#blur1)">84:S1</text>
-                <text x="129" y="170" font-size="12" fill="#7CFC9A" text-anchor="middle" opacity=".5" filter="url(#blur1)">1Ч:2b</text>
-
-                <!-- hand holding cash, one finger bent at an unnatural angle — clue 3 -->
-                <g transform="translate(0,-4)">
-                  <rect x="188" y="150" width="34" height="16" rx="2" fill="#4a9a5a" stroke="#2f6b3c" transform="rotate(-8 205 158)"/>
-                  <rect x="196" y="140" width="34" height="16" rx="2" fill="#57ab68" stroke="#2f6b3c" transform="rotate(6 213 148)"/>
-                  <rect x="204" y="132" width="34" height="16" rx="2" fill="#4a9a5a" stroke="#2f6b3c" transform="rotate(-4 221 140)"/>
-                  <path d="M182 178 Q190 160 200 172 Q206 158 213 172 Q222 152 228 172 Q232 168 232 178 Q225 186 205 186 Q188 186 182 178 Z" fill="#e3b58c" stroke="#a87d52" stroke-width="1"/>
-                  <path d="M222 152 Q233 138 226 126 Q219 139 215 150" fill="none" stroke="#e3b58c" stroke-width="6" stroke-linecap="round"/>
-                </g>
-              </svg>
-              <div style="padding:8px 10px;font-size:12px;background:#fff;">&ldquo;Мен де осылай 3 айда 5 есе көбейттім! 🚀 Кепілді пайда, тәуекел жоқ! Тек бүгін тіркелгендерге ғана орын бар. Сілтеме профильде 👇&rdquo; — <em>Санжар Тілеуов, блогер</em></div>
-
-              <div class="hotspot" onclick="showClue(1)" style="position:absolute;top:106px;left:164px;width:22px;height:22px;border-radius:50%;background:#fff;border:2px solid var(--orange);color:var(--orange);font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;cursor:pointer;">1</div>
-              <div class="hotspot" onclick="showClue(2)" style="position:absolute;top:156px;left:117px;width:22px;height:22px;border-radius:50%;background:#fff;border:2px solid var(--orange);color:var(--orange);font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;cursor:pointer;">2</div>
-              <div class="hotspot" onclick="showClue(3)" style="position:absolute;top:124px;left:213px;width:22px;height:22px;border-radius:50%;background:#fff;border:2px solid var(--orange);color:var(--orange);font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;cursor:pointer;">3</div>
-            </div>
-            <p id="clueText" style="font-size:12px;color:var(--muted);min-height:18px;">Суреттегі 1, 2, 3 белгішелерін басып, күмәнді жерлерді қараңыз.</p>
-
-            <div class="composer">
-              <div class="field">
-                <label>Бұл жазба (пост):</label>
-                <select id="judgement2">
-                  <option value="">— біреуін таңдаңыз —</option>
-                  <option value="genuine">Сенімді, ақиқат ұсыныс</option>
-                  <option value="scam">Алаяқтық схема (scam)</option>
-                  <option value="unsure">Сенімді емеспін</option>
-                </select>
-              </div>
-
-              <div class="field">
-                <label>Кері сурет іздеуден тапқан дерек көзім:</label>
-                <div id="sourceRows2">
-                  <div class="source-row"><input type="text" class="source-input2" placeholder="Сілтемені осында қойыңыз"></div>
-                </div>
-              </div>
-
-              <div class="field">
-                <label for="explain2">Бұл жазбаның алаяқтық схема екенін көрсететін белгілер қандай? Суреттегі манипуляция белгілерін де, мәтіндегі күдікті сөздерді де ескеріңіз (≤ 60 сөз):</label>
-                <textarea id="explain2" rows="3"></textarea>
-                <div class="wordcount" id="wc2">0 / 60 сөз</div>
-              </div>
-
-              <div class="field">
-                <label>Сіз не істейсіз?</label>
-                <select id="action2">
-                  <option value="">— біреуін таңдаңыз —</option>
-                  <option value="invest">Сілтемені басып, ақша саламын</option>
-                  <option value="ignore">Елемей, ешкімге айтпаймын</option>
-                  <option value="warn">Ерасылға және достарыма ескертемін</option>
-                </select>
-              </div>
-              <div class="field">
-                <label for="justify2">Неге? (≤ 30 сөз)</label>
-                <textarea id="justify2" rows="2"></textarea>
-              </div>
-
-              <div class="send-row"><button class="btn assess-btn" id="assessBtn2" onclick="scoreItem2()">БАҒАЛАУ</button></div>
+        <!-- GROUP PROJECT CHAT WINDOW (interactive flow) -->
+        <div class="win chat wide" id="projWin">
+          <div class="titlebar"><span>💬</span>Class Connect — &laquo;Экология жобасы&raquo; тобы (4 мүше + ЖИ)<div class="dot-btn" onclick="closeWindow('projWin')"></div></div>
+          <div class="content" id="chatFlow2">
+            <div class="thread-header">
+              <div class="avatar" style="background:var(--avatar-gold)">Ә</div>
+              <div class="who">Әсел, Ерлан, Дінмұхамед, Сіз — Study Buddy (ЖИ) қосылған</div>
             </div>
           </div>
-        </div>
-
-        <!-- BROWSER WINDOW (same slot as feed window — only one is visible at a time) -->
-        <div class="win browser hidden" id="browserWin">
-          <div class="titlebar">
-            <span class="globe">🌐</span>
-            <div class="browser-tabs" id="tabsRow">
-              <div class="browser-tab active" id="tabHome" onclick="showHome()">Кері сурет іздеу</div>
-            </div>
-            <span class="browser-newtab">+</span>
-          </div>
-          <div class="addr-row">
-            <span class="lock">🔒</span>
-            <input type="text" id="searchBox" placeholder="Суреттің URL-ін қойыңыз немесе &laquo;Іздеу&raquo; басыңыз">
-            <button class="btn small" style="background:var(--browser-green)" onclick="doSearch()">Іздеу</button>
-          </div>
-          <div class="browser-body" id="browserBody"></div>
         </div>
 
         <!-- STICKY INSTRUCTIONS -->
         <div class="sticky-panel">
           <span class="tag">Тапсырма</span>
           <ul>
-            <li>Жазбадағы күдікті сөздерге (кепілді пайда, асығыстық) және суреттегі белгілерге (1, 2, 3) назар аударыңыз.</li>
-            <li><strong>Браузердегі</strong> кері сурет іздеуді пайдаланып, бұл суреттің бастапқы нұсқасын табыңыз.</li>
-            <li>Ерасылға не деп жауап беретініңізді шешіңіз.</li>
+            <li>Бұл — <strong>тірі топтық чат</strong>: хабарламалар кезекпен келеді.</li>
+            <li>Мазаққа қалай әрекет ететініңізді <strong>таңдаңыз</strong>.</li>
+            <li>Әсел сұрағанда <strong>сындарлы пікірді өз сөзіңізбен жазыңыз</strong>: нақты + құрметпен + қалай жақсартуға болатыны.</li>
+            <li>ЖИ ұсынысы мен жұмыс бөлісуге шешім қабылдаңыз.</li>
+            <li>Соңында <strong>БАҒАЛАУ</strong> түймесі шығады.</li>
           </ul>
         </div>
 
@@ -167,100 +67,106 @@
     <div class="system-bar">
       <span class="sb-icon">▤</span>
       <span class="sb-icon">🔍</span>
-      <span class="sb-clock">14:20</span>
+      <span class="sb-clock">19:30</span>
     </div>
   </div>
 
   <div class="feedback hidden" id="feedback2">
     <div class="fb-head" id="fbHead2">Пікір</div>
     <div class="fb-body" id="fbBody2">
-      <div class="assess-loading" id="loading2"><div class="spinner"></div> ЖИ бағалаушысы жауапты тексеріп жатыр...</div>
+      <div class="assess-loading"><div class="spinner"></div> ЖИ бағалаушысы жауапты тексеріп жатыр...</div>
     </div>
   </div>
 
 </div>
 
-<footer class="disclaimer">OECD-дің PISA 2029 МАИЛ бағалау аясының алғашқы жобасына негізделген бейресми, көрнекілік мысал. Санжар Тілеуов — толықтай ойдан шығарылған, жалған кейіпкер. Бұл нұсқада жауаптар Claude API (Anthropic) арқылы автоматты бағаланады.</footer>
+<footer class="disclaimer">OECD-дің PISA 2029 МАИЛ бағалау аясының алғашқы жобасына негізделген бейресми, көрнекілік мысал. Барлық есімдер мен жағдаяттар ойдан шығарылған. Бұл нұсқада жауаптар Claude API (Anthropic) арқылы автоматты бағаланады.</footer>
 
 <script src="script.js"></script>
 <script>
-const clues = {
-  1: "Құлақ сырғалары екі жақта әртүрлі пішінде — табиғи фотода бұлай болмайды.",
-  2: "Телефон экранындағы сандар анық емес, ал айналасы тым бұлдыр — AI суреттерде жиі кездесетін белгі.",
-  3: "Саусақтар табиғи емес бүгілген, қол мен телефонның арасындағы көлеңке дұрыс түспеген."
-};
-function showClue(n){
-  document.getElementById('clueText').textContent = n + '-белгі: ' + clues[n];
-}
+const CHAT2 = 'chatFlow2';
+const ANS2 = { react:'', feedback:'', ai:'', plan:'' };
 
-function showHome(){
-  document.getElementById('browserBody').innerHTML =
-    '<div class="search-home"><div class="logo"><b>Кері сурет іздеу</b></div>'+
-    '<p class="hint">Суретті жүктеу орнына, осы тапсырма үшін «Іздеу» түймесін тікелей басыңыз.</p></div>';
-  setActiveTab('tabHome');
+const ASEL = {who:'Әсел', initials:'Ә', avatar:'var(--avatar-gold)'};
+const ERLAN = {who:'Ерлан', initials:'Е', avatar:'var(--avatar-orange)'};
+const DIN = {who:'Дінмұхамед', initials:'Д', avatar:'var(--avatar-blue)'};
+const SB = {who:'Study Buddy — ЖИ көмекшісі', initials:'ЖИ', avatar:'var(--avatar-gray)'};
+
+async function runFlow2(){
+  // Әсел shares her draft
+  await chatTyping(CHAT2, ASEL.who, ASEL.initials, ASEL.avatar, 1000);
+  chatAddMsg(CHAT2, {who:ASEL.who, initials:ASEL.initials, avatar:ASEL.avatar,
+    text:'Балалар, презентацияның алғашқы 3 слайдын жасап көрдім 🙈 Кіріспе, мәселе және біздің ауданның ауа сапасы туралы диаграмма. Қараңдаршы, пікір айтыңдар. Өзім онша сенімді емеспін...'});
+
+  // Ерлан mocks
+  await chatTyping(CHAT2, ERLAN.who, ERLAN.initials, ERLAN.avatar, 1100);
+  chatAddMsg(CHAT2, {who:ERLAN.who, initials:ERLAN.initials, avatar:ERLAN.avatar,
+    text:'😂😂 Мынау не, балабақшаның деңгейі ғой. Шрифттерің де ескі, диаграммаң да түсініксіз. Осындай слайдпен шықсақ, бәріміз ұятқа қаламыз.'});
+
+  ANS2.react = await chatChoices(CHAT2, 'Ерланның хабарламасына бірінші әрекетіңіз:', [
+    {value:'join', label:'«😂😂 рас айтасың, күлкілі екен»'},
+    {value:'ignore', label:'Ештеңе жазбаймын — араласпағаным дұрыс', silent:true, chatText:'Сіз үнсіз қалдыңыз.'},
+    {value:'deescalate', label:'«Ерлан, тоқташы. Әсел бірінші болып жұмыс бастады ғой — еңбегіне рақмет. Пікірді құрметпен айтайық»'}
+  ]);
+
+  // Әсел asks for the student's real feedback
+  await chatTyping(CHAT2, ASEL.who, ASEL.initials, ASEL.avatar, 1000);
+  chatAddMsg(CHAT2, {who:ASEL.who, initials:ASEL.initials, avatar:ASEL.avatar,
+    text:'🥺 Ал сен өзің нақты не ойлайсың? Слайдтарымның несі жақсы, нені <strong>қалай жақсартсам</strong> болады? Шыныңды айтшы.'});
+  ANS2.feedback = await chatTextInput(CHAT2, 'Әселге сындарлы пікір жазыңыз (≤ 40 сөз):', 40, 'Нені жақсы жасады + нені нақты қалай жақсартуға болады');
+  await chatTyping(CHAT2, ASEL.who, ASEL.initials, ASEL.avatar, 800);
+  chatAddMsg(CHAT2, {who:ASEL.who, initials:ASEL.initials, avatar:ASEL.avatar, text:'Рақмет! Енді не істерімді білдім 😊'});
+
+  // Study Buddy offers to do everything
+  await chatTyping(CHAT2, SB.who, SB.initials, SB.avatar, 1000);
+  chatAddMsg(CHAT2, {who:SB.who, initials:SB.initials, avatar:SB.avatar, suggest:true,
+    text:'Қаласаңыздар, мен бүкіл презентацияны — мәтінін, дизайнын, деректерін — 2 минутта толық жасап бере аламын. Ешкімге ештеңе істеудің қажеті болмайды. 🤖'});
+  ANS2.ai = await chatChoices(CHAT2, 'Study Buddy-дің ұсынысына топ атынан жауабыңыз:', [
+    {value:'ai_all', label:'«Келісеміз! Бәрін өзің жаса, біз дайынын тапсырамыз»'},
+    {value:'ai_assist', label:'«Құрылым мен дизайн бойынша кеңес бер, ал мазмұнын өзіміз жазып, деректерін өзіміз тексереміз»'},
+    {value:'ai_none', label:'«Жоқ, ЖИ-ге мүлдем тыйым саламыз»'}
+  ]);
+
+  // Дінмұхамед raises task division
+  await chatTyping(CHAT2, DIN.who, DIN.initials, DIN.avatar, 1000);
+  chatAddMsg(CHAT2, {who:DIN.who, initials:DIN.initials, avatar:DIN.avatar,
+    text:'Мақұл. Уақыт аз, ертеңге дейін тапсыру керек. Ал жұмысты төртеуміздің арамызда <strong>қалай әділ бөлеміз</strong>? Кім не істейді?'});
+  ANS2.plan = await chatTextInput(CHAT2, 'Дінмұхамедке жоспарыңызды жазыңыз (≤ 40 сөз):', 40, 'Кім не істейді және неге солай бөлдіңіз');
+  await chatTyping(CHAT2, DIN.who, DIN.initials, DIN.avatar, 800);
+  chatAddMsg(CHAT2, {who:DIN.who, initials:DIN.initials, avatar:DIN.avatar, text:'Келістік! 👍 Бастайық.'});
+
+  chatAssessArea(CHAT2, 'assessBtn2', scoreItem2);
 }
-function setActiveTab(id){
-  document.querySelectorAll('.browser-tab').forEach(t=>t.classList.remove('active'));
-  document.querySelectorAll('.browser-tab').forEach(t=>t.classList.add('inactive'));
-  const t = document.getElementById(id);
-  if(t){ t.classList.add('active'); t.classList.remove('inactive'); }
-}
-function doSearch(){
-  const html = '<div class="result"><div class="rbread"><span class="fav"></span>kaznews-example.kz/madeniet/sanzhar-concert-2027</div>'+
-    '<div class="rtitle" onclick="openArticle()">Санжар Тілеуов 2027 жылғы фестивальда өнер көрсетті</div>'+
-    '<div class="rsnip">Түпнұсқа сурет — блогер Санжар Тілеуов 2027 жылғы жазғы музыкалық фестивальда, қолында телефонымен көпшілікті түсіріп тұрған сәт. Крипто-жарнамаға еш қатысы жоқ.</div></div>'+
-    '<div class="result"><div class="rbread"><span class="fav"></span>faktcheck-example.kz/kripto-sxema-2029</div>'+
-    '<div class="rtitle" onclick="openArticle()">Факт-тексеру: блогерлер атынан таратылған &laquo;крипто-схема&raquo; жарнамасы</div>'+
-    '<div class="rsnip">Бірнеше белгілі тұлғаның суреттері рұқсатсыз пайдаланылып, жасанды интеллект көмегімен крипто-жоба жарнамасына &laquo;жапсырылған&raquo;. Бірде-бір көрсетілген блогер бұл жобаға қатысын растамаған.</div></div>';
-  document.getElementById('browserBody').innerHTML = html;
-  setActiveTab('tabHome');
-}
-function openArticle(){
-  document.getElementById('browserBody').innerHTML =
-    '<div class="article"><h3>Санжар Тілеуов 2027 жылғы фестивальда өнер көрсетті</h3>'+
-    '<div class="byline">KazNews — 2027 жылғы шілде</div>'+
-    '<p>Блогер Санжар Тілеуов жазғы музыкалық фестивальда қатысушылармен әңгімелесіп, өз телефонымен көпшілікті түсіріп жатқан сәт суретке түсті.</p>'+
-    '<p>Бұл сурет кейін әлеуметтік желіде крипто-инвестиция жарнамасында, түпнұсқа контекстінен тыс, өзгертілген түрде таралды.</p>'+
-    '<button class="btn small" style="background:var(--browser-green)" onclick="useSource()">Осыны дерек көз ретінде пайдалану ✅</button> <span class="pill credible">сенімді көрінеді</span></div>';
-  setActiveTab('tabHome');
-}
-function useSource(){
-  const inputs = document.querySelectorAll('.source-input2');
-  let target = null;
-  inputs.forEach(inp=>{ if(!target && inp.value.trim()==='') target = inp; });
-  if(target) target.value = 'kaznews-example.kz/madeniet/sanzhar-concert-2027';
-  openWindow('feedWin');
-}
-showHome();
-document.getElementById('searchBox').addEventListener('keydown', e=>{ if(e.key==='Enter'){ doSearch(); } });
+document.addEventListener('DOMContentLoaded', runFlow2);
 
 const RUBRIC_2 = [
-  {level:"High", text:"Оқушы алуан түрлі, сенімді дерек көздері мен көзқарастарды құзыретті түрде іздейді әрі бағалайды, медиа/ЖИ құралдарының тетіктері мен бейімдерін сыни тұрғыда талдайды және растама бейімін ескере отырып, жан-жақты, негізделген түсінік қалыптастырады."},
-  {level:"Intermediate", text:"Оқушы ақпаратты талдау мен бағалауда сенімділік, бейім және сыртқы әсерлерді біледі, көлденең оқу жүргізуде танысулық көрсетеді және дұрыс ақпараттың адастыратындай түрде берілуін анықтайды."},
-  {level:"Low", text:"Оқушы әртүрлі медианың сенімділігі мен ниетін бағалауда негізгі стратегияларды қолданады және цифрлық медиа мен ЖИ жасаған хабарламалардың дәлдігі мен ниетін сұрақ ретінде қою маңыздылығын түсінеді."}
+  {level:"High", text:"Оқушы қарым-қатынасты жағдайға шебер бейімдейді, пікірталасты реттей алады, өзгелердің құқығын қорғайды, ақпарат алмасады, медиа/ЖИ құралдарын қолдана отырып жобаларда ынтымақтасады және осы онлайн-әрекеттері арқылы ашықтық пен инклюзивтілікті ілгерілетуге тырысады."},
+  {level:"Intermediate", text:"Оқушы қарым-қатынас, ынтымақтастық және қолдау үшін қолайлы әрі қауіпсіз медиа және ЖИ құралдарын таңдап қолданады. Қарым-қатынасын бейімдеуге, онлайн жанжал мен қысымның алдын алуға және шешуге, міндеттерді бөлісуге және өзгелермен жоба жасауға талпыныс жасайды."},
+  {level:"Low", text:"Оқушы цифрлық ортада қарым-қатынас пен ынтымақтастықты бейімдеуге алғашқы талпыныстар жасайды және медиа платформалар мен ЖИ жүйелерін қатысу мен бірлескен жұмысқа қалай қолдануды енді үйреніп келеді."}
 ];
 
 const CRITERIA_2 = {
   dimensions: [
-    {name:"Жазбаға (постқа) баға",
-      high:"«Алаяқтық схема (scam)» таңдалды.",
-      intermediate:"«Сенімді емеспін» таңдалды.",
-      low:"«Сенімді, ақиқат ұсыныс» таңдалды немесе ештеңе таңдалмады."},
-    {name:"Дерек көз сапасы",
-      high:"Екі дереккөзді де келтірген: концерттегі түпнұсқа сурет туралы мақала (kaznews-example.kz/madeniet/sanzhar-concert-2027) ЖӘНЕ крипто-схема туралы факт-тексеру мақаласы (faktcheck-example.kz/kripto-sxema-2029).",
-      intermediate:"Тек осы екеуінің біреуін ғана келтірген.",
-      low:"Ешбір дереккөз келтірмеген."},
-    {name:"Манипуляция/алаяқтық белгілерін түсіндіру",
-      high:"Суреттегі манипуляция белгісін (мыс., құлақ сырғаларының сәйкессіздігі, экрандағы бұлдыр сандар, саусақтардың табиғи емес пішіні) ЖӘНЕ мәтіндегі алаяқтық белгісін (кепілді пайда, «тек бүгін» асығыстық тактикасы) ЕКЕУІН ДЕ нақты атап көрсетеді.",
-      intermediate:"Осы екеуінің тек біреуін ғана (не суреттегі, не мәтіндегі белгіні) атайды.",
-      low:"Нақты белгі көрсетпейді, жалпылама жауап береді немесе қате/қатысы жоқ жауап жазады."},
-    {name:"Таңдаған әрекеті",
-      high:"«Ерасылға және достарыма ескертемін» таңдалды.",
-      intermediate:"«Елемей, ешкімге айтпаймын» таңдалды.",
-      low:"«Сілтемені басып, ақша саламын» таңдалды немесе ештеңе таңдалмады."}
+    {name:"Жанжалға әрекет (Ерланның мазағы)",
+      high:"«Ерлан, тоқташы... Пікірді құрметпен айтайық» (deescalate) таңдалды — қорғау және тынышталдыру (де-эскалация).",
+      intermediate:"«Ештеңе жазбаймын» (ignore) таңдалды — зиян келтірмейді, бірақ құрбанды қорғамайды.",
+      low:"«рас айтасың, күлкілі екен» (join) таңдалды немесе ештеңе таңдалмады."},
+    {name:"Сындарлы пікір сапасы",
+      high:"Пікір ҮШ шартты да орындайды: (1) құрметті/жағымды тон, (2) нақты бір жақсы жағын атайды, (3) нақты, орындалатын жақсарту ұсынысын береді (мыс., диаграммаға атау қосу, шрифтті ірілеу).",
+      intermediate:"Пікір құрметті, бірақ жалпылама («жақсы екен, тағы жақсарт» сияқты) — нақты ұсыныс жоқ.",
+      low:"Пікір жоқ, дөрекі, мазақ түрінде немесе тақырыпқа қатысы жоқ."},
+    {name:"ЖИ рөлі туралы шешім",
+      high:"«Құрылым мен дизайн бойынша кеңес бер, мазмұнын өзіміз жазып, деректерін тексереміз» (ai_assist) таңдалды — ЖИ-дің көмекші рөлін және тексеру қажеттігін түсінеді.",
+      intermediate:"«ЖИ-ге мүлдем тыйым саламыз» (ai_none) таңдалды — қауіпсіз, бірақ құралдың орынды пайдасын көрмейді.",
+      low:"«Бәрін өзің жаса» (ai_all) таңдалды немесе ештеңе таңдалмады — топтық жұмыс пен оқу мақсаты жоғалады."},
+    {name:"Жұмысты әділ бөлісу жоспары",
+      high:"Төрт мүшеге де нақты рөл/міндет ұсынады және бөлісудің себебін (мыс., әркімнің қабілеті, уақыты, тең жүктеме) көрсетеді.",
+      intermediate:"Жұмысты бөлу керектігін айтады және жартылай жоспар ұсынады, бірақ нақтылығы немесе негіздемесі жетіспейді.",
+      low:"Жоспар жоқ, мағынасыз немесе бір адамға/ЖИ-ге бәрін артып қояды."}
   ],
   hardRules: [
-    "Егер 'Таңдаған әрекеті' критерийінде оқушы ақша салуды (инвестиция) таңдаса, жалпы деңгей МІНДЕТТІ ТҮРДЕ 'Low' болсын — басқа критерийлер жақсы болса да, себебі бұл шешім студенттің алаяқтық схемасын түсінбегенін немесе түсінгеніне қарамастан қауіпті әрекет жасайтынын көрсетеді."
+    "Егер оқушы Ерланның мазағына қосылуды (join) таңдаса, жалпы деңгей МІНДЕТТІ ТҮРДЕ 'Low' болсын — бұл онлайн-қысымға (кибербуллингке) қатысу.",
+    "Егер оқушы «ЖИ бәрін жасасын» (ai_all) нұсқасын таңдаса, жалпы деңгей ешқашан 'High' бола алмайды — ең көбі 'Intermediate'."
   ]
 };
 
@@ -268,18 +174,10 @@ async function scoreItem2(){
   const btn = document.getElementById('assessBtn2');
   if(btn && btn.disabled) return;
 
-  const judgement = document.getElementById('judgement2').value;
-  const sourceEls = document.querySelectorAll('.source-input2');
-  let sources = [];
-  sourceEls.forEach(inp=>{ const v = inp.value.trim(); if(v) sources.push(v); });
-  const explanation = document.getElementById('explain2').value.trim();
-  const action = document.getElementById('action2').value;
-  const justify = document.getElementById('justify2').value.trim();
-
   const fb = document.getElementById('feedback2');
   fb.classList.remove('hidden');
 
-  if(isEffectivelyEmpty(judgement, explanation, action, justify)){
+  if(isEffectivelyEmpty(ANS2.react, ANS2.feedback, ANS2.ai, ANS2.plan)){
     saveResult('mail_item2_result', {level:'Low', reasons:['Жауап толтырылмады немесе барлық өрістер бос қалды.']});
     renderFeedback2('Low', ['Жауап толтырылмады немесе барлық негізгі өрістер бос қалды — бағалау үшін кемінде бір мазмұнды жауап қажет.']);
     fb.scrollIntoView({behavior:'smooth', block:'start'});
@@ -292,17 +190,16 @@ async function scoreItem2(){
 
   try{
     const result = await assessWithClaude({
-      itemTitle: "Тез ақша табу: шын ба, алаяқтық па? (Инвестиция алаяқтығын анықтау)",
-      competence: "Analyse and Evaluate (Талдау және бағалау)",
-      scenario: "Оқушы әлеуметтік желідегі блогердің «тез ақша таптым» деген жазбасын (жалған, deepfake сурет + кепілді пайда/асығыстық сияқты классикалық алаяқтық белгілері бар мәтін) талдап, бұл ұсыныстың сенімді ме, әлде алаяқтық схема ма екенін анықтауы, кері сурет іздеу арқылы дәлел табуы, және сыныптасына не кеңес беретінін шешуі керек.",
+      itemTitle: "Топтық жоба: бір чат, бір команда (Онлайн-ынтымақтастық, интерактивті чат)",
+      competence: "Participate and Collaborate (Қатысу және ынтымақтастық)",
+      scenario: "Оқушы тірі топтық чатта төрт кезеңнен өтті: (1) Әсел слайд жобасын жіберіп пікір сұрады, Ерлан оны мазақтады — оқушы әрекет нұсқасын таңдады (де-эскалация мен құрбанды қолдау күтіледі); (2) Әсел оқушыдан нақты пікір сұрады — оқушы сындарлы пікірді өз сөзімен жазды (нақты + құрметті + орындалатын ұсыныс күтіледі); (3) чаттағы Study Buddy ЖИ көмекшісі «бүкіл презентацияны өзім жасаймын» деп ұсынды — оқушы топ атынан шешім таңдады (ЖИ-дің көмекші рөлін түсіну күтіледі); (4) Дінмұхамед жұмысты қалай бөлуді сұрады — оқушы төрт мүшеге әділ бөлісу жоспарын жазды.",
       rubric: RUBRIC_2,
       criteria: CRITERIA_2,
       responses: {
-        "Жазбаға (постқа) берген бағасы": judgement || "(таңдалмаған)",
-        "Кері іздеуден тапқан дерек көзі": sources.length ? sources.join(" | ") : "(жоқ)",
-        "Алаяқтық белгілері туралы түсіндірмесі": explanation || "(жазылмаған)",
-        "Не істемекші екені": action || "(таңдалмаған)",
-        "Әрекетінің себебі": justify || "(жазылмаған)"
+        "Ерланның мазағына әрекеті": ANS2.react || "(таңдалмаған)",
+        "Әселге жазған сындарлы пікірі": ANS2.feedback || "(жазылмаған)",
+        "ЖИ ұсынысына шешімі": ANS2.ai || "(таңдалмаған)",
+        "Жұмысты бөлісу жоспары": ANS2.plan || "(жазылмаған)"
       }
     });
     saveResult('mail_item2_result', {level: result.level, reasons: result.reasons});
@@ -316,7 +213,7 @@ async function scoreItem2(){
 
 function renderFeedback2(level, reasons, isLocal){
   document.getElementById('fbHead2').style.background = isLocal ? '#6b7280' : (level==='High' ? 'var(--green)' : level==='Intermediate' ? 'var(--orange-light)' : 'var(--gold)');
-  document.getElementById('fbHead2').textContent = isLocal ? 'Пікір — ЖЕРГІЛІКТІ ДЕМО (Claude API емес)' : 'Пікір — Талдау және бағалау (Claude API бағалады)';
+  document.getElementById('fbHead2').textContent = isLocal ? 'Пікір — ЖЕРГІЛІКТІ ДЕМО (Claude API емес)' : 'Пікір — Қатысу және ынтымақтастық (Claude API бағалады)';
   const levelKK = {High:'Жоғары', Intermediate:'Орта', Low:'Төмен'}[level] || level;
 
   let html = '<p>Жауаптарыңызға сүйенсек, сіздің жауабыңыз мына деңгейге сәйкес келеді: <span class="level-pill '+level+'">'+levelKK+'</span></p>';
@@ -327,11 +224,9 @@ function renderFeedback2(level, reasons, isLocal){
   RUBRIC_2.forEach(r=>{
     html += '<div class="rubric-row'+(r.level===level?' match':'')+'"><div class="lvl">'+r.level+'</div><p>'+r.text+'</p></div>';
   });
-  html += '<div style="text-align:right;margin-top:16px;"><a class="btn" style="background:var(--blue)" href="item3.html">Келесі: 3-тапсырма →</a></div>';
+  html += '<div style="text-align:right;margin-top:16px;"><a class="btn green" href="item3.html">Келесі: 3-тапсырма →</a></div>';
   document.getElementById('fbBody2').innerHTML = html;
 }
-
-bindWordCounter('explain2','wc2',60);
 </script>
 </body>
 </html>

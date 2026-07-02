@@ -149,3 +149,86 @@ function setAssessButtonState(btnId, state){
     btn.textContent = btn.dataset.origText || 'БАҒАЛАУ';
   }
 }
+
+// ---------- interactive chat-flow helpers (used by items 4-5) ----------
+// A "flow" chat renders messages sequentially inside a chat window's .content element.
+// Students answer by clicking reply chips (selected response) or typing into an inline
+// input (constructed response); their answers appear as sent bubbles, like a real messenger.
+function chatEsc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function chatEl(chatId){ return document.getElementById(chatId); }
+function chatScroll(chatId){ const el = chatEl(chatId); if(el) el.scrollTop = el.scrollHeight; }
+function chatAddMsg(chatId, opts){ // {who, initials, avatar, text(html), me, system, suggest}
+  const row = document.createElement('div');
+  row.className = 'msg-row' + (opts.me?' me':'') + (opts.system?' system':'') + (opts.suggest?' suggest':'');
+  row.innerHTML = '<div class="avatar" style="background:'+(opts.avatar||'var(--avatar-gray)')+'">'+(opts.initials||'')+'</div>'+
+    '<div><div class="who">'+(opts.who||'')+'</div><div class="bubble">'+opts.text+'</div></div>';
+  chatEl(chatId).appendChild(row);
+  chatScroll(chatId);
+  return row;
+}
+function chatTyping(chatId, who, initials, avatar, delay){
+  return new Promise(res=>{
+    const row = chatAddMsg(chatId, {who:who, initials:initials, avatar:avatar, text:'жазып жатыр…'});
+    row.classList.add('typing');
+    setTimeout(()=>{ row.remove(); res(); }, delay || 800);
+  });
+}
+function chatChoices(chatId, promptLabel, options){ // options: [{value, label, chatText?, silent?}]
+  return new Promise(res=>{
+    const area = document.createElement('div');
+    area.className = 'choice-area';
+    area.innerHTML = '<div class="prompt-lbl">'+chatEsc(promptLabel)+'</div>';
+    options.forEach(o=>{
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'choice-chip'; b.textContent = o.label;
+      b.onclick = ()=>{
+        area.remove();
+        if(o.silent){
+          chatAddMsg(chatId, {system:true, who:'', initials:'…', text:'<em>'+chatEsc(o.chatText || o.label)+'</em>'});
+        } else {
+          chatAddMsg(chatId, {who:'Сіз', initials:'С', avatar:'var(--chat-blue)', me:true, text:chatEsc(o.chatText || o.label)});
+        }
+        res(o.value);
+      };
+      area.appendChild(b);
+    });
+    chatEl(chatId).appendChild(area);
+    chatScroll(chatId);
+  });
+}
+function chatTextInput(chatId, promptLabel, maxWords, placeholder){
+  return new Promise(res=>{
+    const area = document.createElement('div');
+    area.className = 'choice-area';
+    area.innerHTML = '<div class="prompt-lbl">'+chatEsc(promptLabel)+'</div>'+
+      '<div class="chat-input-row"><textarea rows="2" placeholder="'+chatEsc(placeholder||'Жауабыңызды осында жазыңыз…')+'"></textarea>'+
+      '<button class="send-btn" type="button" title="Жіберу">➤</button></div>'+
+      '<div class="wordcount">0 / '+maxWords+' сөз</div>';
+    const ta = area.querySelector('textarea'), btn = area.querySelector('.send-btn'), wc = area.querySelector('.wordcount');
+    ta.addEventListener('input', ()=>{
+      const n = wordCount(ta.value);
+      wc.textContent = n+' / '+maxWords+' сөз';
+      wc.classList.toggle('over', n > maxWords);
+    });
+    btn.onclick = ()=>{
+      const v = ta.value.trim();
+      if(!v) return;
+      area.remove();
+      chatAddMsg(chatId, {who:'Сіз', initials:'С', avatar:'var(--chat-blue)', me:true, text:chatEsc(v)});
+      res(v);
+    };
+    chatEl(chatId).appendChild(area);
+    chatScroll(chatId);
+    ta.focus();
+  });
+}
+function chatAssessArea(chatId, btnId, onclick){
+  const area = document.createElement('div');
+  area.className = 'choice-area';
+  area.innerHTML = '<div class="prompt-lbl">Әңгіме аяқталды — енді жауаптарыңызды бағалауға жіберіңіз.</div>';
+  const b = document.createElement('button');
+  b.className = 'btn assess-btn'; b.id = btnId; b.textContent = 'БАҒАЛАУ'; b.onclick = onclick;
+  area.appendChild(b);
+  chatEl(chatId).appendChild(area);
+  chatScroll(chatId);
+}

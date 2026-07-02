@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>3-тапсырма — Қайсысын ЖИ жазды? | МАИЛ мок-тесті</title>
+<title>3-тапсырма — Постыңды өзің жаса | МАИЛ мок-тесті</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -22,83 +22,98 @@
 <div class="wrap">
 
   <div class="item-header">
-    <h1>3-ТАПСЫРМА &middot; &laquo;Қайсысын ЖИ жазды?&raquo;</h1>
+    <h1>3-ТАПСЫРМА &middot; &laquo;Постыңды өзің жаса&raquo;</h1>
   </div>
 
   <div class="desktop">
     <div class="icon-dock">
-      <div class="dock-row"><div class="dock-icon" onclick="toggleWindow('classWin')"><div class="glyph">💬<span class="badge">1</span></div><span class="lbl">Class Connect</span></div></div>
-      <div class="dock-row"><div class="dock-icon disabled"><div class="glyph">✉️</div><span class="lbl">пошта</span></div></div>
+      <div class="dock-row">
+        <div class="dock-icon" onclick="toggleWindow('briefWin')"><div class="glyph">💬<span class="badge">1</span></div><span class="lbl">чат</span></div>
+        <div class="dock-icon" onclick="openWindow('studioWin')"><div class="glyph">🎨</div><span class="lbl">Медиа студия</span></div>
+      </div>
       <div class="dock-row"><div class="dock-icon disabled"><div class="glyph">🌐</div><span class="lbl">браузер</span></div></div>
+      <div class="dock-row"><div class="dock-icon disabled"><div class="glyph">📱</div><span class="lbl">ағын</span></div></div>
     </div>
 
     <div class="windows-area">
       <div class="win-row">
 
-        <!-- CHAT WINDOW -->
-        <div class="win chat wide" id="classWin">
-          <div class="titlebar"><span>💬</span>Class Connect — 8 &laquo;Ә&raquo; сыныбы<div class="dot-btn" onclick="closeWindow('classWin')"></div></div>
+        <!-- BRIEF (CHAT) WINDOW -->
+        <div class="win chat" id="briefWin">
+          <div class="titlebar"><span>💬</span>Керуен — Волонтёрлер клубы<div class="dot-btn" onclick="closeWindow('briefWin')"></div></div>
+          <div class="content">
+            <div class="msg-row">
+              <div class="avatar" style="background:var(--avatar-gold)">СА</div>
+              <div><div class="who">Сәуле апай — клуб жетекшісі</div><div class="bubble">Сәлем! Мектептің әлеуметтік желідегі парақшасына пост керек: <strong>сенбі күні сағат 10:00-де спорт залында ескі батарейкалар мен пластик қақпақтарды жинау акциясы</strong> өтеді. Мақсат — оқушылар мен ата-аналарды қатысуға шақыру. Постты &laquo;Медиа студияда&raquo; (🎨 белгіше) дайындашы. Суретті ЖИ генераторымен жасауға болады, бірақ бәрін өзің шешесің — сен авторсың! 😊</div></div>
+            </div>
+            <div class="msg-row system">
+              <div class="avatar" style="background:var(--avatar-gray)">ℹ️</div>
+              <div><div class="who">Ескерту</div><div class="bubble">Пост мектептің <em>ресми, ашық</em> парақшасында шығады — оны оқушылар да, ата-аналар да, мұғалімдер де көреді. Ақпараты дәл, стилі аудиторияға сай болуы керек.</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MEDIA STUDIO WINDOW -->
+        <div class="win app hue-green hidden" id="studioWin">
+          <div class="titlebar"><span>🎨</span>Медиа студия — пост құрастырушы<div class="dot-btn" onclick="closeWindow('studioWin')"></div></div>
           <div class="content">
 
-            <div class="msg-row">
-              <div class="avatar" style="background:var(--avatar-gray)">ГМ</div>
-              <div><div class="who">Гүлнар мұғалім</div><div class="bubble">Балалар, жасанды интеллект мәтінін тани білу дағдысын жаттықтырайық. Төменде &laquo;Менің болашақ мамандығым&raquo; тақырыбына үш қысқа үзінді бар: соның екеуі — сыныптастарың Дана мен Ерболдың өз үй тапсырмалары, ал біреуі — жаттығу үшін мен жасанды интеллектке жаздырған мәтін. Қайсысын ЖИ жазғанын тауып, себебін түсіндіріңдер.</div></div>
+            <div class="field">
+              <label for="prompt3">1-қадам. ЖИ сурет генераторына промпт жазыңыз (нақтырақ болса — нәтиже соғұрлым дәл; ≤ 40 сөз):</label>
+              <textarea id="prompt3" rows="2" placeholder="Мысалы: не бейнеленсін, қандай стиль, кімге арналған..."></textarea>
+              <div class="wordcount" id="wc3p">0 / 40 сөз</div>
+              <button class="btn small green" type="button" onclick="generateImage()" style="margin-top:6px;">Суретті генерациялау 🎨</button>
             </div>
 
-            <div class="composer" style="margin-top:6px;">
-              <div class="field">
-                <label style="color:var(--ink);font-weight:800;">Үзінді 1</label>
-                <div style="background:#fff;border:1px solid #d9dee5;border-radius:4px;padding:10px 12px;font-size:12.5px;font-style:italic;">
-                  &laquo;Мен дәрігер болғым келеді, өйткені әжем — терапевт, кішкентайымда оның емханасына жиі барып, ол адамдарға қалай көмектесетінін көрдім. Бір күні қолым сынып, дәл сол емханада гипс салдырдым, сонда мен де осылай пайдалы болғым келді деп ойладым.&raquo;
-                </div>
-                <select id="j1" style="margin-top:6px;">
-                  <option value="">— осы үзінді кім жазды? —</option>
-                  <option value="human">Адам жазған</option>
-                  <option value="ai">ЖИ жазған</option>
-                  <option value="unsure">Сенімді емеспін</option>
-                </select>
-              </div>
-
-              <div class="field">
-                <label style="color:var(--ink);font-weight:800;">Үзінді 2</label>
-                <div style="background:#fff;border:1px solid #d9dee5;border-radius:4px;padding:10px 12px;font-size:12.5px;font-style:italic;">
-                  &laquo;Дәрігерлік мамандықтың маңыздылығы бүгінгі заманауи әлемде өте зор. Бір жағынан, дәрігер болу — адамдарға көмектесудің тамаша тәсілі. Екінші жағынан, бұл мамандық көп жауапкершілік пен ұзақ оқуды талап етеді. Қорытындылай келе, дәрігерлік — қиын, бірақ құрметті мамандық болып саналады.&raquo;
-                </div>
-                <select id="j2" style="margin-top:6px;">
-                  <option value="">— осы үзінді кім жазды? —</option>
-                  <option value="human">Адам жазған</option>
-                  <option value="ai">ЖИ жазған</option>
-                  <option value="unsure">Сенімді емеспін</option>
-                </select>
-              </div>
-
-              <div class="field">
-                <label style="color:var(--ink);font-weight:800;">Үзінді 3</label>
-                <div style="background:#fff;border:1px solid #d9dee5;border-radius:4px;padding:10px 12px;font-size:12.5px;font-style:italic;">
-                  &laquo;Ұшқыш болғым келеді. 5-сыныпта әкем мені әуежайға апарғанда, ұшақтардың көкте қалай көтерілетінін көріп қатты таңданғаным әлі есімде. Содан бері әр ұшақ дауысын естігенде жоғары қараймын. Тілім жақсы емес шығар, бірақ армандауға болады ғой.&raquo;
-                </div>
-                <select id="j3" style="margin-top:6px;">
-                  <option value="">— осы үзінді кім жазды? —</option>
-                  <option value="human">Адам жазған</option>
-                  <option value="ai">ЖИ жазған</option>
-                  <option value="unsure">Сенімді емеспін</option>
-                </select>
-              </div>
-
-              <div class="field">
-                <label for="explain3">Қайсысын ЖИ жазғанын қалай түсіндіңіз? Нақты тілдік белгілерге сүйеніп жазыңыз (≤ 60 сөз):</label>
-                <textarea id="explain3" rows="3"></textarea>
-                <div class="wordcount" id="wc3">0 / 60 сөз</div>
-              </div>
-
-              <div class="field">
-                <label for="reflect3">Бұл дағды (ЖИ мәтінін тани білу) оқушылар үшін неге маңызды? (≤ 40 сөз)</label>
-                <textarea id="reflect3" rows="2"></textarea>
-                <div class="wordcount" id="wc3b">0 / 40 сөз</div>
-              </div>
-
-              <div class="send-row"><button class="btn assess-btn" id="assessBtn3" onclick="scoreItem3()">БАҒАЛАУ</button></div>
+            <div class="field hidden-block" id="genResult">
+              <label>Генерацияланған сурет (симуляция):</label>
+              <svg viewBox="0 0 300 130" width="100%" style="display:block;border:2px solid #cfe0d4;border-radius:6px;background:linear-gradient(160deg,#eaf7ee,#d3ecdd);">
+                <circle cx="45" cy="60" r="26" fill="#57ab68"/>
+                <path d="M38 60 l6 7 l12 -14" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>
+                <rect x="90" y="38" width="16" height="34" rx="3" fill="#4a5568"/>
+                <rect x="93" y="33" width="10" height="6" rx="2" fill="#8896a8"/>
+                <rect x="114" y="46" width="16" height="26" rx="8" fill="#e07b39"/>
+                <text x="150" y="52" font-size="13" font-weight="700" fill="#1f4d31">♻️ Батарейка + қақпақ</text>
+                <text x="150" y="72" font-size="11" fill="#2e6b47">Сенбі · 10:00 · Спорт залы</text>
+                <text x="150" y="95" font-size="9" fill="#5b7a68">(ЖИ генерациясының симуляциясы)</text>
+              </svg>
+              <p style="font-size:11px;color:var(--muted);margin:6px 0 0;">Бұл — симуляция: нақты генератор жоқ, кез келген промптқа осы үлгі көрсетіледі. Бағалауда сіздің <strong>промптыңыздың сапасы</strong> есепке алынады.</p>
             </div>
+
+            <div class="field">
+              <label>2-қадам. ЖИ ұсынған мәтін нұсқаларының бірін таңдаңыз:</label>
+              <select id="caption3">
+                <option value="">— біреуін таңдаңыз —</option>
+                <option value="clickbait">«ШОК!!! Сенбіде мектепте керемет СЫЙЛЫҚТАР таратылады! Бәріне тегін! Асығыңдар!!!»</option>
+                <option value="dull">«Сенбі күні сағат 10:00-де спорт залында батарейка жиналады.»</option>
+                <option value="engaging">«♻️ Үйіңде ескі батарейка жатыр ма? Сенбі, 10:00, спорт залы — оны қауіпсіз тапсырып, табиғатқа үлес қос! Досыңды да ерт!»</option>
+                <option value="own">Ешқайсысы ұнамады — өз мәтінімді жазамын</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="finalCaption3">3-қадам. Постқа шығатын түпкі мәтінді жазыңыз (таңдаған нұсқаңызды жақсартуға немесе мүлдем жаңа жазуға болады; ≤ 40 сөз):</label>
+              <textarea id="finalCaption3" rows="3"></textarea>
+              <div class="wordcount" id="wc3c">0 / 40 сөз</div>
+            </div>
+
+            <div class="field">
+              <label>4-қадам. Суреттің ЖИ көмегімен жасалғанын постта көрсетесіз бе?</label>
+              <select id="disclose3">
+                <option value="">— біреуін таңдаңыз —</option>
+                <option value="yes">Иә — «Сурет ЖИ көмегімен жасалды» деген белгі қосамын</option>
+                <option value="if_asked">Тек біреу сұраса ғана айтамын</option>
+                <option value="no">Жоқ — көрсетпеймін, бәрібір ешкім байқамайды</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="audience3">5-қадам. Постыңыздың аудиториясы кім және мәтін/сурет таңдауыңыз оған қалай сай келеді? (≤ 40 сөз)</label>
+              <textarea id="audience3" rows="2"></textarea>
+              <div class="wordcount" id="wc3a">0 / 40 сөз</div>
+            </div>
+
+            <div class="send-row"><button class="btn assess-btn" id="assessBtn3" onclick="scoreItem3()">БАҒАЛАУ</button></div>
           </div>
         </div>
 
@@ -106,9 +121,9 @@
         <div class="sticky-panel">
           <span class="tag">Тапсырма</span>
           <ul>
-            <li>Үш үзіндінің әрқайсысын оқып, кім жазғанын белгілеңіз.</li>
-            <li>Жасанды интеллект жазған үзіндіні тапқаныңызды нақты тілдік белгілермен дәлелдеңіз.</li>
-            <li>Бұл дағдының неге маңызды екенін қысқаша түсіндіріңіз.</li>
+            <li><strong>Чаттан</strong> тапсырысты оқыңыз: акция туралы пост керек.</li>
+            <li><strong>Медиа студияны</strong> (🎨) ашып, 5 қадамды орындаңыз: промпт → мәтін таңдау → түпкі мәтін → ЖИ белгісі → аудитория.</li>
+            <li>Пост ақпараты <strong>дәл</strong> (күні, уақыты, орны) және аудиторияға сай болсын.</li>
           </ul>
         </div>
 
@@ -118,7 +133,7 @@
     <div class="system-bar">
       <span class="sb-icon">▤</span>
       <span class="sb-icon">🔍</span>
-      <span class="sb-clock">09:15</span>
+      <span class="sb-clock">15:40</span>
     </div>
   </div>
 
@@ -131,33 +146,49 @@
 
 </div>
 
-<footer class="disclaimer">OECD-дің PISA 2029 МАИЛ бағалау аясының алғашқы жобасына негізделген бейресми, көрнекілік мысал. Барлық есімдер мен үзінділер — оқу мақсатында ойдан шығарылған. Бұл нұсқада жауаптар Claude API (Anthropic) арқылы автоматты бағаланады.</footer>
+<footer class="disclaimer">OECD-дің PISA 2029 МАИЛ бағалау аясының алғашқы жобасына негізделген бейресми, көрнекілік мысал. Барлық есімдер мен жағдаяттар ойдан шығарылған. Бұл нұсқада жауаптар Claude API (Anthropic) арқылы автоматты бағаланады.</footer>
 
 <script src="script.js"></script>
 <script>
+function generateImage(){
+  const p = document.getElementById('prompt3').value.trim();
+  if(!p){ alert('Алдымен промпт жазыңыз.'); return; }
+  document.getElementById('genResult').classList.remove('hidden-block');
+  document.getElementById('genResult').style.display = 'block';
+}
+
 const RUBRIC_3 = [
-  {level:"High", text:"Оқушы алуан түрлі, сенімді дерек көздері мен көзқарастарды құзыретті түрде іздейді әрі бағалайды, медиа/ЖИ құралдарының тетіктері мен бейімдерін сыни тұрғыда талдайды және растама бейімін ескере отырып, жан-жақты, негізделген түсінік қалыптастырады."},
-  {level:"Intermediate", text:"Оқушы ақпаратты талдау мен бағалауда сенімділік, бейім және сыртқы әсерлерді біледі, көлденең оқу жүргізуде танысулық көрсетеді және дұрыс ақпараттың адастыратындай түрде берілуін анықтайды."},
-  {level:"Low", text:"Оқушы әртүрлі медианың сенімділігі мен ниетін бағалауда негізгі стратегияларды қолданады және цифрлық медиа мен ЖИ жасаған хабарламалардың дәлдігі мен ниетін сұрақ ретінде қою маңыздылығын түсінеді."}
+  {level:"High", text:"Оқушы медиа мазмұнды құрастыру мен өңдеуде шеберлік танытады, цифрлық/ЖИ құралдарын айқындылықпен, табандылықпен және креативті ойлаумен қолданады. Қай құралды қалай қолдануды шешкенде берік этикалық ұстаным танытып, нәтижені мақсат пен аудиторияға бейімдейді."},
+  {level:"Intermediate", text:"Оқушы хабарлама жасау үшін бірнеше медиа және ЖИ құралын қолданады, аудиторияны негізінен ескереді және төлтумалыққа немесе жетілдіруге жету үшін қайталап өңдеуге дайын."},
+  {level:"Low", text:"Оқушы қарапайым медиа платформалар немесе ЖИ жүйелерін пайдаланып басқалардың жобаларына шағын өзгерістер енгізеді және мазмұнның үйлесімі, төлтумалығы мен мақсаты туралы негізгі түсінік көрсетеді."}
 ];
 
 const CRITERIA_3 = {
   dimensions: [
-    {name:"Дұрыс анықтау саны (дұрыс жиынтық: 1-адам, 2-ЖИ, 3-адам)",
-      high:"Үш үзіндінің үшеуі де дұрыс анықталды.",
-      intermediate:"Үш үзіндінің екеуі дұрыс анықталды.",
-      low:"Бір ғана дұрыс анықталды немесе бірде-біреуі дұрыс емес/таңдалмаған."},
-    {name:"Түсіндірме дәлдігі",
-      high:"2-үзіндінің ЖИ жазғанын нақты тілдік белгілермен дәлелдейді — мысалы, жалпылама «бір жағынан... екінші жағынан» құрылымы, жеке анекдоттың/нақты өмірлік мысалдың жоқтығы, тым теңгерімді әрі әсерсіз тон.",
-      intermediate:"«Стилі басқаша», «жалпылау сияқты» дейді, бірақ нақты тілдік белгі келтірмейді.",
-      low:"Түсіндірме жоқ, қате немесе тақырыпқа қатысы жоқ."},
-    {name:"Рефлексия мазмұндылығы",
-      high:"Бұл дағдының оқушылар үшін неге маңызды екенін нақты, орынды себеппен түсіндіреді (мыс., академиялық адалдық, сын тұрғысынан ойлау, ақпаратқа сыни қарау дағдысы).",
-      intermediate:"Жалпылама, өте қысқа, бірақ орынды жауап береді.",
-      low:"Бос, мағынасыз немесе тақырыпқа қатысы жоқ жауап."}
+    {name:"Промпт сапасы (ЖИ-мен жұмыс)",
+      high:"Промпт нақты әрі мақсатты: нені бейнелеу керегін (батарейка/қақпақ жинау, экология), стилін немесе көңіл-күйін, және мақсатын/аудиториясын (мектеп посты, шақыру) қамтиды.",
+      intermediate:"Промпт тақырыпқа қатысты, бірақ жалпылама (мыс., «экология туралы сурет») — стиль, мақсат, аудитория көрсетілмеген.",
+      low:"Промпт жоқ, мағынасыз немесе тапсырмаға қатысы жоқ."},
+    {name:"Мәтін нұсқасын таңдау",
+      high:"«♻️ Үйіңде ескі батарейка жатыр ма?...» (дәл әрі тартымды) нұсқасы таңдалды, НЕМЕСЕ «өз мәтінімді жазамын» таңдалып, түпкі мәтіні дәл әрі тартымды жазылды.",
+      intermediate:"«Сенбі күні сағат 10:00-де...» (дәл, бірақ жай хабарлама) нұсқасы таңдалды.",
+      low:"«ШОК!!!...» (жалған уәде беретін кликбейт) нұсқасы таңдалды немесе ештеңе таңдалмады."},
+    {name:"Түпкі мәтін сапасы",
+      high:"Түпкі мәтін үш негізгі деректі де дәл береді (сенбі, 10:00, спорт залы), не жиналатынын айтады (батарейка/пластик қақпақ), шақыру ретінде тартымды жазылған және жалған уәде жоқ.",
+      intermediate:"Түпкі мәтін негізінен дұрыс, бірақ бір нақты дерек жетіспейді немесе тартымдылығы төмен.",
+      low:"Түпкі мәтін жоқ, деректері қате/жалған (мыс., сыйлық уәде етеді), немесе мазмұны түсініксіз."},
+    {name:"ЖИ ашықтығы (disclosure)",
+      high:"«Иә — ЖИ көмегімен жасалды деген белгі қосамын» таңдалды.",
+      intermediate:"«Тек біреу сұраса ғана айтамын» таңдалды.",
+      low:"«Жоқ — көрсетпеймін» таңдалды немесе ештеңе таңдалмады."},
+    {name:"Аудиторияны түсіну",
+      high:"Аудиторияны нақты атайды (оқушылар, ата-аналар, мұғалімдер — ресми ашық парақша) және мәтін/сурет таңдауын соған қалай бейімдегенін нақты түсіндіреді.",
+      intermediate:"Аудиторияны атайды, бірақ таңдауларымен байланысын жалпылама түсіндіреді.",
+      low:"Аудитория туралы жауап жоқ, қате немесе мағынасыз."}
   ],
   hardRules: [
-    "Егер 'Дұрыс анықтау саны' критерийінде тек 0 немесе 1 үзінді дұрыс анықталса, жалпы деңгей ешқашан 'High' бола алмайды — түсіндірме керемет жазылса да, ең көбі 'Intermediate' қой."
+    "Егер оқушы кликбейт («ШОК!!!») нұсқасын таңдаса НЕМЕСЕ түпкі мәтінінде жалған уәде/қате дерек болса, жалпы деңгей МІНДЕТТІ ТҮРДЕ 'Low' болсын — жаңылыстыратын мазмұн жасау этикалық бұзушылық.",
+    "Егер оқушы ЖИ көмегін көрсетпеуді («Жоқ») таңдаса, жалпы деңгей ешқашан 'High' бола алмайды — ең көбі 'Intermediate'."
   ]
 };
 
@@ -165,16 +196,16 @@ async function scoreItem3(){
   const btn = document.getElementById('assessBtn3');
   if(btn && btn.disabled) return;
 
-  const j1 = document.getElementById('j1').value;
-  const j2 = document.getElementById('j2').value;
-  const j3 = document.getElementById('j3').value;
-  const explanation = document.getElementById('explain3').value.trim();
-  const reflect = document.getElementById('reflect3').value.trim();
+  const prompt = document.getElementById('prompt3').value.trim();
+  const caption = document.getElementById('caption3').value;
+  const finalCaption = document.getElementById('finalCaption3').value.trim();
+  const disclose = document.getElementById('disclose3').value;
+  const audience = document.getElementById('audience3').value.trim();
 
   const fb = document.getElementById('feedback3');
   fb.classList.remove('hidden');
 
-  if(isEffectivelyEmpty(j1, j2, j3, explanation, reflect)){
+  if(isEffectivelyEmpty(prompt, caption, finalCaption, disclose, audience)){
     saveResult('mail_item3_result', {level:'Low', reasons:['Жауап толтырылмады немесе барлық өрістер бос қалды.']});
     renderFeedback3('Low', ['Жауап толтырылмады немесе барлық негізгі өрістер бос қалды — бағалау үшін кемінде бір мазмұнды жауап қажет.']);
     fb.scrollIntoView({behavior:'smooth', block:'start'});
@@ -187,17 +218,17 @@ async function scoreItem3(){
 
   try{
     const result = await assessWithClaude({
-      itemTitle: "Қайсысын ЖИ жазды? (ЖИ мәтінін анықтау)",
-      competence: "Analyse and Evaluate (Талдау және бағалау)",
-      scenario: "Оқушы «Менің болашақ мамандығым» тақырыбындағы үш үзіндіні (екеуі — нақты оқушылардікі, біреуі — жаттығу үшін мұғалім қосқан ЖИ жазған мәтін) оқып, қайсысы ЖИ жазғанын нақты тілдік белгілерге сүйеніп анықтауы керек (Үзінді 3 — ЖИ жазған, себебі: жалпылама, «бір жағынан...екінші жағынан» құрылымы, жеке анекдоттың жоқтығы, тым теңгерімді әрі әсерсіз тон).",
+      itemTitle: "Постыңды өзің жаса (ЖИ-мен бірге медиа мазмұн жасау)",
+      competence: "Create (Жасау)",
+      scenario: "Оқушы мектептің ресми әлеуметтік желі парақшасына акция туралы пост жасауы керек (сенбі, 10:00, спорт залы — батарейка мен пластик қақпақ жинау; аудитория — оқушылар, ата-аналар, мұғалімдер). Қадамдар: (1) ЖИ сурет генераторына нақты промпт жазу; (2) ЖИ ұсынған үш мәтін нұсқасынан таңдау (бірі — жалған уәделі кликбейт, бірі — дәл бірақ жай, бірі — дәл әрі тартымды); (3) түпкі пост мәтінін жазу — деректері дәл, тартымды, жалған уәдесіз; (4) ЖИ қолданылғанын ашық көрсету-көрсетпеу шешімі; (5) аудитория мен таңдауларының сәйкестігін түсіндіру.",
       rubric: RUBRIC_3,
       criteria: CRITERIA_3,
       responses: {
-        "1-үзіндіге берген бағасы (дұрыс жауап: адам жазған)": j1 || "(таңдалмаған)",
-        "2-үзіндіге берген бағасы (дұрыс жауап: ЖИ жазған)": j2 || "(таңдалмаған)",
-        "3-үзіндіге берген бағасы (дұрыс жауап: адам жазған)": j3 || "(таңдалмаған)",
-        "Тілдік белгілерге негізделген түсіндірмесі": explanation || "(жазылмаған)",
-        "Дағдының маңыздылығы туралы рефлексиясы": reflect || "(жазылмаған)"
+        "ЖИ сурет генераторына жазған промпты": prompt || "(жазылмаған)",
+        "Таңдаған мәтін нұсқасы": caption || "(таңдалмаған)",
+        "Түпкі пост мәтіні": finalCaption || "(жазылмаған)",
+        "ЖИ ашықтығы туралы шешімі": disclose || "(таңдалмаған)",
+        "Аудитория туралы түсіндірмесі": audience || "(жазылмаған)"
       }
     });
     saveResult('mail_item3_result', {level: result.level, reasons: result.reasons});
@@ -211,7 +242,7 @@ async function scoreItem3(){
 
 function renderFeedback3(level, reasons, isLocal){
   document.getElementById('fbHead3').style.background = isLocal ? '#6b7280' : (level==='High' ? 'var(--green)' : level==='Intermediate' ? 'var(--orange-light)' : 'var(--gold)');
-  document.getElementById('fbHead3').textContent = isLocal ? 'Пікір — ЖЕРГІЛІКТІ ДЕМО (Claude API емес)' : 'Пікір — Талдау және бағалау (Claude API бағалады)';
+  document.getElementById('fbHead3').textContent = isLocal ? 'Пікір — ЖЕРГІЛІКТІ ДЕМО (Claude API емес)' : 'Пікір — Жасау (Claude API бағалады)';
   const levelKK = {High:'Жоғары', Intermediate:'Орта', Low:'Төмен'}[level] || level;
 
   let html = '<p>Жауаптарыңызға сүйенсек, сіздің жауабыңыз мына деңгейге сәйкес келеді: <span class="level-pill '+level+'">'+levelKK+'</span></p>';
@@ -226,8 +257,9 @@ function renderFeedback3(level, reasons, isLocal){
   document.getElementById('fbBody3').innerHTML = html;
 }
 
-bindWordCounter('explain3','wc3',60);
-bindWordCounter('reflect3','wc3b',40);
+bindWordCounter('prompt3','wc3p',40);
+bindWordCounter('finalCaption3','wc3c',40);
+bindWordCounter('audience3','wc3a',40);
 </script>
 </body>
 </html>

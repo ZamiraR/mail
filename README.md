@@ -1,14 +1,23 @@
 # PISA 2029 MAIL — Kazakh Mock Assessment (Claude-scored)
 
-Three PISA-style "Media and AI Literacy" items, in Kazakh, all targeting the **Analyse and Evaluate**
-competence in three different contexts:
+Three PISA-style "Media and AI Literacy" items, in Kazakh, each targeting a different MAIL competence.
+Items 1-2 are **interactive chat flows**: messages arrive sequentially with typing indicators, the student
+picks a reply (their choice is sent as a chat bubble), and when a character asks "Неге?" the student types
+their justification directly into the chat — that typed message is the assessed constructed response.
 
-1. **item1.html** — "Риф шынымен жоғалды ма?" (viral environmental claim shared in a family/neighbourhood
-   group chat — Citizenship context)
-2. **item2.html** — "Шын ба, жалған ба?" (spotting a deepfake photo in a fake-investment social post —
-   Persuasion context)
-3. **item3.html** — "Қайсысын ЖИ жазды?" (identifying which of three homework excerpts is AI-generated —
-   Learning context)
+1. **item1.html** — "Адал таңдау: ЖИ, рұқсаттар және бөлісу" — Reflect and Act Ethically and Responsibly
+   (interactive chat: chatbot-written essay dilemma with Нұрлан; sharing an embarrassing video with Арман;
+   the FotoFun app "enters the chat" and requests unnecessary permissions — Learning/Relationships)
+2. **item2.html** — "Топтық жоба: бір чат, бір команда" — Participate and Collaborate
+   (interactive group chat: mockery de-escalation, constructive feedback requested by Әсел herself,
+   the AI assistant's "I'll do everything" offer, fair task division — Relationships)
+3. **item3.html** — "Постыңды өзің жаса" — Create
+   (media-studio composer: AI image prompting, caption choice with a clickbait distractor, AI disclosure,
+   audience awareness — Citizenship)
+
+Item development followed the framework's task descriptors (context/purpose, media, tools, task format,
+difficulty drivers) — see `ITEM_DEVELOPMENT_REPORT.md`. To generate more items with Claude, use
+`GLOBAL_PROMPT_SONNET5.md`.
 
 Unlike the earlier local-heuristic version, **student open-ended responses are scored by the Claude API**
 (Anthropic, model `claude-sonnet-5`) against the framework's rubric text, via a Netlify serverless
