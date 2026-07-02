@@ -64,7 +64,7 @@ document.addEventListener('DOMContentLoaded', markNavActive);
 // standalone scoring function instead, e.g.:
 //   const ASSESS_ENDPOINT = 'https://mail-mock-assess.YOUR-SUBDOMAIN.workers.dev';
 // (see worker/README-worker.md for how to deploy that standalone function).
-const ASSESS_ENDPOINT = '/api/assess';
+const ASSESS_ENDPOINT = 'https://mail-mock-assess.kenshilbayevna.workers.dev';
 
 // If the function isn't reachable yet (site not deployed, running from a local file,
 // or opened before the backend is set up), this automatically falls back to a clearly
