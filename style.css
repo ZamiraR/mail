@@ -107,25 +107,24 @@ a{color:var(--blue-dark);}
 .progress-strip .dot.done{background:var(--green-light);color:#fff;border-color:var(--green);}
 
 /* ---------- item header ---------- */
-.item-header{text-align:center;padding:18px 10px 6px;}
-.item-header .kicker{font-size:12px;font-weight:800;letter-spacing:1px;color:var(--muted);}
-.item-header h1{margin:4px 0 10px;font-size:26px;}
-.item-header .meta{font-size:12px;color:var(--muted);max-width:640px;margin:0 auto;}
+.item-header{text-align:center;padding:16px 10px;}
+.item-header h1{margin:0;font-size:20px;font-weight:800;letter-spacing:.3px;color:var(--blue-dark);}
 
 /* =====================================================================
    SIMULATED DESKTOP  (mirrors PISA MAIL framework Figures 5.1-5.7)
    ===================================================================== */
 .desktop{
-  position:relative;min-height:78vh;margin-top:18px;border-radius:6px;
+  position:relative;height:clamp(560px,78vh,680px);margin-top:18px;border-radius:6px;
   background:var(--desk-bg);
   border:2px solid var(--line); box-shadow:var(--shadow);
-  padding:18px 18px 46px;
+  padding:18px 18px 52px;
+  display:flex; align-items:stretch;
   overflow:hidden;
 }
 
 /* left-hand icon dock, like Figure 5.1 */
 .icon-dock{
-  display:flex; flex-direction:column; gap:14px; float:left; width:78px; margin-right:18px;
+  display:flex; flex-direction:column; gap:14px; flex:0 0 78px; width:78px; margin-right:18px;
 }
 .icon-dock .dock-row{display:flex;gap:10px;}
 .dock-icon{
@@ -143,16 +142,17 @@ a{color:var(--blue-dark);}
 }
 .dock-icon .lbl{display:block;font-size:10px;color:#33465e;margin-top:4px;line-height:1.2;}
 
-/* windows area sits to the right of the dock */
-.windows-area{overflow:hidden;padding-top:2px;}
-.win-row{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap;margin-bottom:18px;}
+/* windows area sits to the right of the dock, fixed height so the page itself never scrolls */
+.windows-area{flex:1 1 auto; min-width:0; height:100%; overflow:hidden;}
+.win-row{display:flex;gap:16px;align-items:stretch;height:100%;}
 
 .win{
   background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 6px 18px rgba(15,30,60,.22);
-  transition:opacity .15s ease; width:100%; max-width:430px;
+  transition:opacity .15s ease; flex:1 1 auto; min-width:0; height:100%;
+  display:flex; flex-direction:column;
 }
 .win.hidden{display:none;}
-.win.wide{max-width:620px;}
+.win.wide{flex:1 1 auto;}
 
 /* chat-style window chrome: blue title bar, circular close */
 .win.chat .titlebar{
@@ -164,7 +164,7 @@ a{color:var(--blue-dark);}
   margin-left:auto; width:14px;height:14px;border-radius:50%;background:#fff; cursor:pointer; flex:0 0 auto;
 }
 .win.chat .thread{background:var(--chat-blue-panel);}
-.win.chat .content{padding:0;}
+.win.chat .content{padding:0;flex:1 1 auto;min-height:0;overflow-y:auto;}
 
 /* inbox-list style rows (Figure 5.1) */
 .inbox-row{display:flex;gap:10px;align-items:flex-start;padding:10px 14px;border-bottom:1px solid rgba(0,0,0,.06);background:#eef4fd;}
@@ -205,12 +205,20 @@ a{color:var(--blue-dark);}
   width:36px;height:36px;border-radius:50%;background:var(--chat-blue);color:#fff;border:none;
   display:flex;align-items:center;justify-content:center;font-size:15px;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.25);
 }
+/* explicit "assess" action — deliberately NOT styled like a chat send button, so it's
+   unambiguous that clicking it submits the answer for AI scoring (uses tokens), unlike
+   opening/closing windows or navigating between tasks which never call the API. */
+.assess-btn{
+  width:100%;margin-top:4px;background:var(--green);border-color:var(--line);
+  font-size:13px;letter-spacing:.5px;padding:11px 18px;
+}
+.assess-btn:disabled{opacity:.65;cursor:not-allowed;transform:none;box-shadow:3px 3px 0 rgba(0,0,0,.2);}
 
 /* sticky instructions side panel (Figure 5.2/5.3) */
 .sticky-panel{
   background:var(--sticky-yellow); border:1px solid #ecdccb; border-left:5px solid var(--sticky-yellow-border);
-  border-radius:2px; padding:14px 16px 14px 14px; font-size:12.5px; width:100%; max-width:230px;
-  box-shadow:3px 4px 0 rgba(194,110,30,.12); align-self:flex-start;
+  border-radius:2px; padding:14px 16px 14px 14px; font-size:12.5px; flex:0 0 230px; max-width:230px;
+  box-shadow:3px 4px 0 rgba(194,110,30,.12); align-self:stretch; height:100%; overflow-y:auto;
 }
 .sticky-panel .tag{
   display:inline-block; background:var(--sticky-yellow-border); color:#fff; font-size:10px; font-weight:800;
@@ -233,11 +241,11 @@ a{color:var(--blue-dark);}
 .browser-tab.active{background:#fff;font-weight:700;}
 .browser-tab.inactive{background:#bfe9d2;color:#3b5d4a;}
 .browser-newtab{color:#fff;font-size:16px;margin:0 8px 6px;cursor:default;opacity:.8;}
-.addr-row{display:flex;gap:6px;align-items:center;padding:7px 10px;background:var(--browser-green-tint);border-bottom:1px solid #d3ecdd;}
+.addr-row{display:flex;gap:6px;align-items:center;padding:7px 10px;background:var(--browser-green-tint);border-bottom:1px solid #d3ecdd;flex:0 0 auto;}
 .addr-row .lock{color:#2b7a4b;font-size:11px;}
 .addr-row input{flex:1;border:1px solid #bfe0cc;border-radius:14px;padding:6px 12px;font-size:12px;background:#fff;}
 .addr-row button{flex:0 0 auto;}
-.browser-body{padding:14px;max-height:380px;overflow-y:auto;background:#fff;}
+.browser-body{padding:14px;flex:1 1 auto;min-height:0;overflow-y:auto;background:#fff;}
 
 .search-home{padding:40px 20px 20px;text-align:center;}
 .search-home .logo{font-size:20px;color:#222;margin-bottom:18px;}
@@ -263,7 +271,7 @@ a{color:var(--blue-dark);}
 
 /* generic app window (PixelDream, Social Composer, Class Connect) */
 .win.app .titlebar{display:flex;align-items:center;gap:8px;padding:8px 12px;color:#fff;font-weight:700;font-size:13px;}
-.win.app .content{padding:16px;font-size:14px;line-height:1.5;}
+.win.app .content{padding:16px;font-size:14px;line-height:1.5;flex:1 1 auto;min-height:0;overflow-y:auto;}
 .win.app.hue-green .titlebar{background:var(--green);}
 .win.app.hue-orange .titlebar{background:var(--orange);}
 .win.app.hue-navy .titlebar{background:var(--chat-blue);}
@@ -318,8 +326,12 @@ footer.disclaimer{max-width:980px;margin:30px auto 10px;padding:0 20px;font-size
 @media (max-width:640px){
   .topnav nav a{margin-left:8px;font-size:11px;padding:5px 6px;}
   .hero h1{font-size:24px;}
-  .icon-dock{float:none;flex-direction:row;flex-wrap:wrap;width:100%;margin-bottom:14px;}
-  .win{max-width:100%;}
+  .desktop{flex-direction:column;height:auto;padding:14px 14px 46px;}
+  .icon-dock{flex-direction:row;flex-wrap:wrap;width:100%;flex:0 0 auto;margin-right:0;margin-bottom:12px;}
+  .windows-area{height:560px;width:100%;}
+  .win-row{flex-direction:column;height:100%;}
+  .win{max-width:100%;height:66%;flex:0 0 66%;}
+  .sticky-panel{flex:0 0 auto;max-width:100%;height:auto;max-height:150px;}
 }
 
 /* ---------- async assessment (Claude API) states ---------- */

@@ -21,17 +21,8 @@
 
 <div class="wrap">
 
-  <div class="progress-strip">
-    <span class="dot done">1 · Талдау және бағалау ✓</span>
-    <span class="dot current">2 · Талдау және бағалау</span>
-    <span class="dot">3 · Талдау және бағалау</span>
-    <span class="dot">Нәтижелер</span>
-  </div>
-
   <div class="item-header">
-    <div class="kicker">2-ТАПСЫРМА &middot; СЕНДІРУ (ПЕРСУАЗИЯ) КОНТЕКСІ</div>
-    <h1>&laquo;Тез ақша табу: шын ба, алаяқтық па?&raquo;</h1>
-    <p class="meta">Сыныптасың Ерасыл &laquo;Ағын&raquo; желісінде бір блогердің &laquo;тез ақша таптым&raquo; деген посты бөлісіп, өз ақшасын салуды ойлап тұр. Бұл шын ұсыныс па, әлде алаяқтық схема ма? Жазба мен суретті мұқият талдап, <strong>браузердегі</strong> кері сурет іздеу арқылы тексеріңіз.</p>
+    <h1>2-ТАПСЫРМА &middot; &laquo;Тез ақша табу: шын ба, алаяқтық па?&raquo;</h1>
   </div>
 
   <div class="desktop">
@@ -107,9 +98,26 @@
                 <textarea id="justify2" rows="2"></textarea>
               </div>
 
-              <div class="send-row"><button class="send-btn" onclick="scoreItem2()" title="Жіберу">➤</button></div>
+              <div class="send-row"><button class="btn assess-btn" id="assessBtn2" onclick="scoreItem2()">БАҒАЛАУ</button></div>
             </div>
           </div>
+        </div>
+
+        <!-- BROWSER WINDOW (same slot as feed window — only one is visible at a time) -->
+        <div class="win browser hidden" id="browserWin">
+          <div class="titlebar">
+            <span class="globe">🌐</span>
+            <div class="browser-tabs" id="tabsRow">
+              <div class="browser-tab active" id="tabHome" onclick="showHome()">Кері сурет іздеу</div>
+            </div>
+            <span class="browser-newtab">+</span>
+          </div>
+          <div class="addr-row">
+            <span class="lock">🔒</span>
+            <input type="text" id="searchBox" placeholder="Суреттің URL-ін қойыңыз немесе &laquo;Іздеу&raquo; басыңыз">
+            <button class="btn small" style="background:var(--browser-green)" onclick="doSearch()">Іздеу</button>
+          </div>
+          <div class="browser-body" id="browserBody"></div>
         </div>
 
         <!-- STICKY INSTRUCTIONS -->
@@ -123,24 +131,6 @@
         </div>
 
       </div>
-
-      <!-- BROWSER WINDOW -->
-      <div class="win browser wide hidden" id="browserWin">
-        <div class="titlebar">
-          <span class="globe">🌐</span>
-          <div class="browser-tabs" id="tabsRow">
-            <div class="browser-tab active" id="tabHome" onclick="showHome()">Кері сурет іздеу</div>
-          </div>
-          <span class="browser-newtab">+</span>
-        </div>
-        <div class="addr-row">
-          <span class="lock">🔒</span>
-          <input type="text" id="searchBox" placeholder="Суреттің URL-ін қойыңыз немесе &laquo;Іздеу&raquo; басыңыз">
-          <button class="btn small" style="background:var(--browser-green)" onclick="doSearch()">Іздеу</button>
-        </div>
-        <div class="browser-body" id="browserBody"></div>
-      </div>
-
     </div>
 
     <div class="system-bar">
@@ -219,7 +209,34 @@ const RUBRIC_2 = [
   {level:"Low", text:"Оқушы әртүрлі медианың сенімділігі мен ниетін бағалауда негізгі стратегияларды қолданады және цифрлық медиа мен ЖИ жасаған хабарламалардың дәлдігі мен ниетін сұрақ ретінде қою маңыздылығын түсінеді."}
 ];
 
+const CRITERIA_2 = {
+  dimensions: [
+    {name:"Жазбаға (постқа) баға",
+      high:"«Алаяқтық схема (scam)» таңдалды.",
+      intermediate:"«Сенімді емеспін» таңдалды.",
+      low:"«Сенімді, ақиқат ұсыныс» таңдалды немесе ештеңе таңдалмады."},
+    {name:"Дерек көз сапасы",
+      high:"Екі дереккөзді де келтірген: концерттегі түпнұсқа сурет туралы мақала (kaznews-example.kz/madeniet/sanzhar-concert-2027) ЖӘНЕ крипто-схема туралы факт-тексеру мақаласы (faktcheck-example.kz/kripto-sxema-2029).",
+      intermediate:"Тек осы екеуінің біреуін ғана келтірген.",
+      low:"Ешбір дереккөз келтірмеген."},
+    {name:"Манипуляция/алаяқтық белгілерін түсіндіру",
+      high:"Суреттегі манипуляция белгісін (мыс., құлақ сырғаларының сәйкессіздігі, экрандағы бұлдыр сандар, саусақтардың табиғи емес пішіні) ЖӘНЕ мәтіндегі алаяқтық белгісін (кепілді пайда, «тек бүгін» асығыстық тактикасы) ЕКЕУІН ДЕ нақты атап көрсетеді.",
+      intermediate:"Осы екеуінің тек біреуін ғана (не суреттегі, не мәтіндегі белгіні) атайды.",
+      low:"Нақты белгі көрсетпейді, жалпылама жауап береді немесе қате/қатысы жоқ жауап жазады."},
+    {name:"Таңдаған әрекеті",
+      high:"«Ерасылға және достарыма ескертемін» таңдалды.",
+      intermediate:"«Елемей, ешкімге айтпаймын» таңдалды.",
+      low:"«Сілтемені басып, ақша саламын» таңдалды немесе ештеңе таңдалмады."}
+  ],
+  hardRules: [
+    "Егер 'Таңдаған әрекеті' критерийінде оқушы ақша салуды (инвестиция) таңдаса, жалпы деңгей МІНДЕТТІ ТҮРДЕ 'Low' болсын — басқа критерийлер жақсы болса да, себебі бұл шешім студенттің алаяқтық схемасын түсінбегенін немесе түсінгеніне қарамастан қауіпті әрекет жасайтынын көрсетеді."
+  ]
+};
+
 async function scoreItem2(){
+  const btn = document.getElementById('assessBtn2');
+  if(btn && btn.disabled) return;
+
   const judgement = document.getElementById('judgement2').value;
   const sourceEls = document.querySelectorAll('.source-input2');
   let sources = [];
@@ -238,6 +255,7 @@ async function scoreItem2(){
     return;
   }
 
+  setAssessButtonState('assessBtn2', 'loading');
   document.getElementById('fbBody2').innerHTML = '<div class="assess-loading"><div class="spinner"></div> ЖИ бағалаушысы жауапты тексеріп жатыр...</div>';
   fb.scrollIntoView({behavior:'smooth', block:'start'});
 
@@ -247,6 +265,7 @@ async function scoreItem2(){
       competence: "Analyse and Evaluate (Талдау және бағалау)",
       scenario: "Оқушы әлеуметтік желідегі блогердің «тез ақша таптым» деген жазбасын (жалған, deepfake сурет + кепілді пайда/асығыстық сияқты классикалық алаяқтық белгілері бар мәтін) талдап, бұл ұсыныстың сенімді ме, әлде алаяқтық схема ма екенін анықтауы, кері сурет іздеу арқылы дәлел табуы, және сыныптасына не кеңес беретінін шешуі керек.",
       rubric: RUBRIC_2,
+      criteria: CRITERIA_2,
       responses: {
         "Жазбаға (постқа) берген бағасы": judgement || "(таңдалмаған)",
         "Кері іздеуден тапқан дерек көзі": sources.length ? sources.join(" | ") : "(жоқ)",
@@ -257,8 +276,10 @@ async function scoreItem2(){
     });
     saveResult('mail_item2_result', {level: result.level, reasons: result.reasons});
     renderFeedback2(result.level, result.reasons, result._local);
+    setAssessButtonState('assessBtn2', result._local ? 'idle' : 'done');
   } catch(e){
     document.getElementById('fbBody2').innerHTML = '<div class="assess-error">Бағалау кезінде қате шықты: '+e.message+'</div>';
+    setAssessButtonState('assessBtn2', 'idle');
   }
 }
 

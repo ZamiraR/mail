@@ -21,17 +21,8 @@
 
 <div class="wrap">
 
-  <div class="progress-strip">
-    <span class="dot done">1 · Талдау және бағалау ✓</span>
-    <span class="dot done">2 · Талдау және бағалау ✓</span>
-    <span class="dot current">3 · Талдау және бағалау</span>
-    <span class="dot">Нәтижелер</span>
-  </div>
-
   <div class="item-header">
-    <div class="kicker">3-ТАПСЫРМА &middot; ОҚУ КОНТЕКСІ</div>
-    <h1>&laquo;Қайсысын ЖИ жазды?&raquo;</h1>
-    <p class="meta">Гүлнар мұғалім сынып тобына &laquo;Менің болашақ мамандығым&raquo; тақырыбындағы үш үзінді жіберді. Соның біреуін жаттығу үшін мұғалім өзі жасанды интеллектпен жаздырған. Қайсысы екенін тауып, себебін түсіндіріңіз.</p>
+    <h1>3-ТАПСЫРМА &middot; &laquo;Қайсысын ЖИ жазды?&raquo;</h1>
   </div>
 
   <div class="desktop">
@@ -106,7 +97,7 @@
                 <div class="wordcount" id="wc3b">0 / 40 сөз</div>
               </div>
 
-              <div class="send-row"><button class="send-btn" onclick="scoreItem3()" title="Жіберу">➤</button></div>
+              <div class="send-row"><button class="btn assess-btn" id="assessBtn3" onclick="scoreItem3()">БАҒАЛАУ</button></div>
             </div>
           </div>
         </div>
@@ -150,7 +141,30 @@ const RUBRIC_3 = [
   {level:"Low", text:"Оқушы әртүрлі медианың сенімділігі мен ниетін бағалауда негізгі стратегияларды қолданады және цифрлық медиа мен ЖИ жасаған хабарламалардың дәлдігі мен ниетін сұрақ ретінде қою маңыздылығын түсінеді."}
 ];
 
+const CRITERIA_3 = {
+  dimensions: [
+    {name:"Дұрыс анықтау саны (дұрыс жиынтық: 1-адам, 2-ЖИ, 3-адам)",
+      high:"Үш үзіндінің үшеуі де дұрыс анықталды.",
+      intermediate:"Үш үзіндінің екеуі дұрыс анықталды.",
+      low:"Бір ғана дұрыс анықталды немесе бірде-біреуі дұрыс емес/таңдалмаған."},
+    {name:"Түсіндірме дәлдігі",
+      high:"2-үзіндінің ЖИ жазғанын нақты тілдік белгілермен дәлелдейді — мысалы, жалпылама «бір жағынан... екінші жағынан» құрылымы, жеке анекдоттың/нақты өмірлік мысалдың жоқтығы, тым теңгерімді әрі әсерсіз тон.",
+      intermediate:"«Стилі басқаша», «жалпылау сияқты» дейді, бірақ нақты тілдік белгі келтірмейді.",
+      low:"Түсіндірме жоқ, қате немесе тақырыпқа қатысы жоқ."},
+    {name:"Рефлексия мазмұндылығы",
+      high:"Бұл дағдының оқушылар үшін неге маңызды екенін нақты, орынды себеппен түсіндіреді (мыс., академиялық адалдық, сын тұрғысынан ойлау, ақпаратқа сыни қарау дағдысы).",
+      intermediate:"Жалпылама, өте қысқа, бірақ орынды жауап береді.",
+      low:"Бос, мағынасыз немесе тақырыпқа қатысы жоқ жауап."}
+  ],
+  hardRules: [
+    "Егер 'Дұрыс анықтау саны' критерийінде тек 0 немесе 1 үзінді дұрыс анықталса, жалпы деңгей ешқашан 'High' бола алмайды — түсіндірме керемет жазылса да, ең көбі 'Intermediate' қой."
+  ]
+};
+
 async function scoreItem3(){
+  const btn = document.getElementById('assessBtn3');
+  if(btn && btn.disabled) return;
+
   const j1 = document.getElementById('j1').value;
   const j2 = document.getElementById('j2').value;
   const j3 = document.getElementById('j3').value;
@@ -167,6 +181,7 @@ async function scoreItem3(){
     return;
   }
 
+  setAssessButtonState('assessBtn3', 'loading');
   document.getElementById('fbBody3').innerHTML = '<div class="assess-loading"><div class="spinner"></div> ЖИ бағалаушысы жауапты тексеріп жатыр...</div>';
   fb.scrollIntoView({behavior:'smooth', block:'start'});
 
@@ -176,6 +191,7 @@ async function scoreItem3(){
       competence: "Analyse and Evaluate (Талдау және бағалау)",
       scenario: "Оқушы «Менің болашақ мамандығым» тақырыбындағы үш үзіндіні (екеуі — нақты оқушылардікі, біреуі — жаттығу үшін мұғалім қосқан ЖИ жазған мәтін) оқып, қайсысы ЖИ жазғанын нақты тілдік белгілерге сүйеніп анықтауы керек (Үзінді 3 — ЖИ жазған, себебі: жалпылама, «бір жағынан...екінші жағынан» құрылымы, жеке анекдоттың жоқтығы, тым теңгерімді әрі әсерсіз тон).",
       rubric: RUBRIC_3,
+      criteria: CRITERIA_3,
       responses: {
         "1-үзіндіге берген бағасы (дұрыс жауап: адам жазған)": j1 || "(таңдалмаған)",
         "2-үзіндіге берген бағасы (дұрыс жауап: ЖИ жазған)": j2 || "(таңдалмаған)",
@@ -186,8 +202,10 @@ async function scoreItem3(){
     });
     saveResult('mail_item3_result', {level: result.level, reasons: result.reasons});
     renderFeedback3(result.level, result.reasons, result._local);
+    setAssessButtonState('assessBtn3', result._local ? 'idle' : 'done');
   } catch(e){
     document.getElementById('fbBody3').innerHTML = '<div class="assess-error">Бағалау кезінде қате шықты: '+e.message+'</div>';
+    setAssessButtonState('assessBtn3', 'idle');
   }
 }
 

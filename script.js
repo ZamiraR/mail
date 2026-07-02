@@ -27,18 +27,29 @@ function bindWordCounter(textareaId, counterId, max){
   update();
 }
 
+// The simulated desktop shows exactly one primary window (chat / feed / browser) at a
+// time inside a fixed-size frame, like a real single screen — never several stacked
+// windows that force the page to grow and scroll. Opening one window always hides the
+// others in the same .windows-area.
+function showOnlyWindow(id){
+  const area = document.querySelector('.windows-area');
+  const scope = area ? area.querySelectorAll('.win') : document.querySelectorAll('.win');
+  scope.forEach(w=>{
+    if(w.id === id) w.classList.remove('hidden');
+    else w.classList.add('hidden');
+  });
+}
 function toggleWindow(id){
   const el = document.getElementById(id);
   if(!el) return;
-  el.classList.toggle('hidden');
-  if(!el.classList.contains('hidden')){
-    el.parentElement.appendChild(el); // bring to "front" (end of flex flow)
+  if(el.classList.contains('hidden')){
+    showOnlyWindow(id);
+  } else {
+    el.classList.add('hidden');
   }
 }
 function openWindow(id){
-  const el = document.getElementById(id);
-  if(!el) return;
-  el.classList.remove('hidden');
+  showOnlyWindow(id);
 }
 function closeWindow(id){
   const el = document.getElementById(id);
@@ -116,4 +127,25 @@ function localDemoScore(payload){
 // ---------- empty-submission short-circuit (saves an API call for zero-effort submits) ----------
 function isEffectivelyEmpty(...values){
   return values.every(v => !v || String(v).trim() === '');
+}
+
+// ---------- assess-button state (prevents accidental repeat API calls / token burn) ----------
+// The scoring call only ever runs from an explicit click on this button — never from page
+// navigation, window switching, or page load. This helper additionally disables the button
+// while a request is in flight, and keeps it disabled after a successful score so a student
+// can't rack up repeat API calls by clicking it again; on error it re-enables so they can retry.
+function setAssessButtonState(btnId, state){
+  const btn = document.getElementById(btnId);
+  if(!btn) return;
+  if(state === 'loading'){
+    btn.disabled = true;
+    btn.dataset.origText = btn.dataset.origText || btn.textContent;
+    btn.textContent = 'БАҒАЛАУДА…';
+  } else if(state === 'done'){
+    btn.disabled = true;
+    btn.textContent = 'БАҒАЛАНДЫ ✓';
+  } else { // 'idle' / retry
+    btn.disabled = false;
+    btn.textContent = btn.dataset.origText || 'БАҒАЛАУ';
+  }
 }

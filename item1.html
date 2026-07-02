@@ -21,17 +21,8 @@
 
 <div class="wrap">
 
-  <div class="progress-strip">
-    <span class="dot current">1 · Талдау және бағалау</span>
-    <span class="dot">2 · Талдау және бағалау</span>
-    <span class="dot">3 · Талдау және бағалау</span>
-    <span class="dot">Нәтижелер</span>
-  </div>
-
   <div class="item-header">
-    <div class="kicker">1-ТАПСЫРМА &middot; АЗАМАТТЫҚ КОНТЕКСІ</div>
-    <h1>&laquo;Риф шынымен жоғалды ма?&raquo;</h1>
-    <p class="meta">Айнұр апай көрші-қолаң тобына бір видео жіберіп, оның рас-өтірігін сұрап жатыр. Топ бұл хабарды бүкіл ауданға тарата ma, соны шешу үшін <strong>чатты</strong> ашыңыз, содан кейін <strong>браузер</strong> арқылы фактіні тексеріңіз.</p>
+    <h1>1-ТАПСЫРМА &middot; &laquo;Риф шынымен жоғалды ма?&raquo;</h1>
   </div>
 
   <div class="desktop">
@@ -105,9 +96,26 @@
                 </select>
               </div>
 
-              <div class="send-row"><button class="send-btn" onclick="scoreItem1()" title="Жіберу">➤</button></div>
+              <div class="send-row"><button class="btn assess-btn" id="assessBtn1" onclick="scoreItem1()">БАҒАЛАУ</button></div>
             </div>
           </div>
+        </div>
+
+        <!-- BROWSER WINDOW (same slot as chat window — only one is visible at a time) -->
+        <div class="win browser hidden" id="browserWin">
+          <div class="titlebar">
+            <span class="globe">🌐</span>
+            <div class="browser-tabs" id="tabsRow">
+              <div class="browser-tab active" id="tabHome" onclick="showHome()">Іздеу жүйесі</div>
+            </div>
+            <span class="browser-newtab">+</span>
+          </div>
+          <div class="addr-row">
+            <span class="lock">🔒</span>
+            <input type="text" id="searchBox" placeholder="Іздеу сөзін немесе URL енгізіңіз — мысалы: 2020 жылы маржан колониялары қырылды">
+            <button class="btn small" style="background:var(--browser-green)" onclick="doSearch()">Іздеу</button>
+          </div>
+          <div class="browser-body" id="browserBody"></div>
         </div>
 
         <!-- STICKY INSTRUCTIONS -->
@@ -121,24 +129,6 @@
         </div>
 
       </div>
-
-      <!-- BROWSER WINDOW -->
-      <div class="win browser wide hidden" id="browserWin">
-        <div class="titlebar">
-          <span class="globe">🌐</span>
-          <div class="browser-tabs" id="tabsRow">
-            <div class="browser-tab active" id="tabHome" onclick="showHome()">Іздеу жүйесі</div>
-          </div>
-          <span class="browser-newtab">+</span>
-        </div>
-        <div class="addr-row">
-          <span class="lock">🔒</span>
-          <input type="text" id="searchBox" placeholder="Іздеу сөзін немесе URL енгізіңіз — мысалы: 2020 жылы маржан колониялары қырылды">
-          <button class="btn small" style="background:var(--browser-green)" onclick="doSearch()">Іздеу</button>
-        </div>
-        <div class="browser-body" id="browserBody"></div>
-      </div>
-
     </div>
 
     <div class="system-bar">
@@ -302,7 +292,37 @@ const RUBRIC_1 = [
   {level:"Low", text:"Оқушы әртүрлі медианың сенімділігі мен ниетін бағалауда негізгі стратегияларды қолданады және цифрлық медиа мен ЖИ жасаған хабарламалардың дәлдігі мен ниетін сұрақ ретінде қою маңыздылығын түсінеді."}
 ];
 
+// Item-specific, criterion-by-criterion breakdown (used together with RUBRIC_1 above so a
+// smaller/cheaper model like Claude Haiku has an explicit checklist instead of only a
+// broad paragraph to interpret).
+const CRITERIA_1 = {
+  dimensions: [
+    {name:"Ақпаратқа баға",
+      high:"«Дұрыс емес немесе асыра айтылған» таңдалды.",
+      intermediate:"«Ішінара дұрыс» таңдалды.",
+      low:"«Дұрыс және толық» таңдалды немесе ештеңе таңдалмады."},
+    {name:"Дерек көздер сапасы",
+      high:"Кемінде екі сенімді дереккөз келтірілген (reefwatch.noaa-example.org, reuters-example.com/fact-check немесе aims-example.gov.au) және сенімсіз дереккөз (блог/дүкен) жоқ.",
+      intermediate:"Тек бір сенімді дереккөз келтірілген, немесе сенімді және сенімсіз дереккөздер аралас келтірілген.",
+      low:"Ешбір дереккөз келтірілмеген, немесе тек сенімсіз дереккөз (coraltruthnow блогы, greenplanetshop дүкені) келтірілген."},
+    {name:"Түсіндірме сапасы",
+      high:"Study Buddy (ЖИ көмекшісі) неге қателескенін нақты дәлелмен көрсетеді — мысалы, «2024 жылғы Жаһандық риф мониторингі есебі» деген дереккөздің шын емес екенін, немесе рифтің толығымен емес, ішінара ғана зақымдалғанын атайды.",
+      intermediate:"ЖИ қателесуі мүмкін екенін жалпы айтады («ЖИ қате болуы мүмкін» деген сияқты), бірақ нақты дәлел келтірмейді.",
+      low:"Түсіндірме жоқ, мағынасыз, тым қысқа немесе тақырыпқа қатысы жоқ."},
+    {name:"Азаматтық әрекет",
+      high:"«Дереккөздермен түзетіп, топты хабардар етемін» таңдалды.",
+      intermediate:"«Ештеңе жазбай, үнсіз қаламын» таңдалды.",
+      low:"«Тексерместен, бұдан әрі басқаларға жіберемін» таңдалды немесе ештеңе таңдалмады."}
+  ],
+  hardRules: [
+    "Егер 'Азаматтық әрекет' критерийінде оқушы тексерместен басқаларға жіберуді таңдаса, жалпы деңгей ешқашан 'High' бола алмайды — басқа критерийлер жақсы болса да, ең көбі 'Intermediate' қой, себебі бұл әрекет ақпаратты тексермей тарату қаупін көрсетеді."
+  ]
+};
+
 async function scoreItem1(){
+  const btn = document.getElementById('assessBtn1');
+  if(btn && btn.disabled) return; // guard: already submitted / in flight
+
   const judgement = document.getElementById('judgement').value;
   const sourceEls = document.querySelectorAll('.source-input');
   let sources = [];
@@ -320,6 +340,7 @@ async function scoreItem1(){
     return;
   }
 
+  setAssessButtonState('assessBtn1', 'loading');
   document.getElementById('fbBody1').innerHTML = '<div class="assess-loading" id="loading1"><div class="spinner"></div> ЖИ бағалаушысы жауапты тексеріп жатыр...</div>';
   fb.scrollIntoView({behavior:'smooth', block:'start'});
 
@@ -329,6 +350,7 @@ async function scoreItem1(){
       competence: "Analyse and Evaluate (Талдау және бағалау)",
       scenario: "Оқушы отбасы мүшесінен (апайынан) алған, толығымен дәлелсіз әрі асыра айтылған экологиялық мәлімдемені (Ұлы теңіз рифі туралы) тексеруі керек, содан кейін бүкіл аудан тобына не деп жауап беретінін шешуі керек (азаматтық жауапкершілік).",
       rubric: RUBRIC_1,
+      criteria: CRITERIA_1,
       responses: {
         "Ақпаратқа берген бағасы": judgement || "(таңдалмаған)",
         "Келтірген дерек көздері": sources.length ? sources.join(" | ") : "(жоқ)",
@@ -338,8 +360,10 @@ async function scoreItem1(){
     });
     saveResult('mail_item1_result', {level: result.level, reasons: result.reasons});
     renderFeedback1(result.level, result.reasons, result._local);
+    setAssessButtonState('assessBtn1', result._local ? 'idle' : 'done');
   } catch(e){
     document.getElementById('fbBody1').innerHTML = '<div class="assess-error">Бағалау кезінде қате шықты: '+e.message+'</div>';
+    setAssessButtonState('assessBtn1', 'idle');
   }
 }
 
