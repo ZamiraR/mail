@@ -1,0 +1,9 @@
+{
+  "name": "mail-mock-test-kk",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PISA 2029 MAIL mock assessment (Kazakh) with Claude-API rubric scoring via Netlify Functions.",
+  "engines": {
+    "node": ">=18"
+  }
+}

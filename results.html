@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Нәтижелер | МАИЛ мок-тесті</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="topnav">
+  <div class="brand">МЕДИА ЖӘНЕ ЖИ САУАТТЫЛЫҒЫ <span>// мок-тест</span></div>
+  <nav>
+    <a href="index.html" data-page="index.html">Бастау</a>
+    <a href="item1.html" data-page="item1.html">1-тапсырма</a>
+    <a href="item2.html" data-page="item2.html">2-тапсырма</a>
+    <a href="item3.html" data-page="item3.html">3-тапсырма</a>
+    <a href="results.html" data-page="results.html">Нәтижелер</a>
+  </nav>
+</div>
+
+<div class="wrap">
+  <div class="item-header">
+    <div class="kicker">ҚОРЫТЫНДЫ</div>
+    <h1>Сіздің нәтижелеріңіз</h1>
+    <p class="meta">Бұл есеп әр тапсырмада Claude AI бағалауышысы (Anthropic Claude Sonnet 5) жауаптарыңызды МАИЛ негіздемесінің бағалау критерийімен салыстырып шығарған қорытындыны көрсетеді.</p>
+  </div>
+
+  <div id="resultsArea" class="card-grid" style="margin-top:24px;"></div>
+
+  <div id="emptyNote" class="badge-note hidden-block" style="display:block;margin-top:20px;text-align:center;">
+    Сіз әлі бірде-бір тапсырманы орындаған жоқсыз. <a href="item1.html">1-тапсырмадан бастаңыз →</a>
+  </div>
+
+  <div style="text-align:center;margin-top:30px;">
+    <button class="btn secondary" onclick="restart()">Тестті қайта бастау</button>
+  </div>
+</div>
+
+<footer class="disclaimer">Бұл мок-есеп көрнекілік мақсатта. Деңгейлер Claude API арқылы бағаланады, ресми PISA бағалау моделі емес.</footer>
+
+<script src="script.js"></script>
+<script>
+const levelLabelsKK = {High:'Жоғары', Intermediate:'Орта', Low:'Төмен'};
+const items = [
+  {key:'mail_item1_result', title:'1-тапсырма — Риф шынымен жоғалды ма?', competence:'Талдау және бағалау · Азаматтық', color:'var(--orange)', link:'item1.html'},
+  {key:'mail_item2_result', title:'2-тапсырма — Тез ақша табу: шын ба, алаяқтық па?', competence:'Талдау және бағалау · Сендіру', color:'var(--orange)', link:'item2.html'},
+  {key:'mail_item3_result', title:'3-тапсырма — Қайсысын ЖИ жазды?', competence:'Талдау және бағалау · Оқу', color:'var(--orange)', link:'item3.html'}
+];
+
+let anyDone = false;
+let html = '';
+items.forEach(it=>{
+  const r = loadResult(it.key);
+  if(r){
+    anyDone = true;
+    html += '<div class="item-card">'+
+      '<span class="tag" style="background:'+it.color+'">'+it.competence+'</span>'+
+      '<h3>'+it.title+'</h3>'+
+      '<p>Жеткен деңгей: <span class="level-pill '+r.level+'">'+(levelLabelsKK[r.level]||r.level)+'</span></p>'+
+      '<a class="btn secondary small" href="'+it.link+'">Тапсырманы қарау</a>'+
+      '</div>';
+  } else {
+    html += '<div class="item-card" style="opacity:.6;">'+
+      '<span class="tag" style="background:#9aa5b1">'+it.competence+'</span>'+
+      '<h3>'+it.title+'</h3>'+
+      '<p>Әлі орындалмаған.</p>'+
+      '<a class="btn secondary small" href="'+it.link+'">Тапсырмаға өту</a>'+
+      '</div>';
+  }
+});
+document.getElementById('resultsArea').innerHTML = html;
+if(!anyDone) document.getElementById('emptyNote').style.display='block';
+else document.getElementById('emptyNote').style.display='none';
+
+function restart(){
+  clearAllResults();
+  location.href='index.html';
+}
+</script>
+</body>
+</html>

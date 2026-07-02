@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3-тапсырма — Қайсысын ЖИ жазды? | МАИЛ мок-тесті</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="topnav">
+  <div class="brand">МЕДИА ЖӘНЕ ЖИ САУАТТЫЛЫҒЫ <span>// мок-тест</span></div>
+  <nav>
+    <a href="index.html" data-page="index.html">Бастау</a>
+    <a href="item1.html" data-page="item1.html">1-тапсырма</a>
+    <a href="item2.html" data-page="item2.html">2-тапсырма</a>
+    <a href="item3.html" data-page="item3.html">3-тапсырма</a>
+    <a href="results.html" data-page="results.html">Нәтижелер</a>
+  </nav>
+</div>
+
+<div class="wrap">
+
+  <div class="progress-strip">
+    <span class="dot done">1 · Талдау және бағалау ✓</span>
+    <span class="dot done">2 · Талдау және бағалау ✓</span>
+    <span class="dot current">3 · Талдау және бағалау</span>
+    <span class="dot">Нәтижелер</span>
+  </div>
+
+  <div class="item-header">
+    <div class="kicker">3-ТАПСЫРМА &middot; ОҚУ КОНТЕКСІ</div>
+    <h1>&laquo;Қайсысын ЖИ жазды?&raquo;</h1>
+    <p class="meta">Гүлнар мұғалім сынып тобына &laquo;Менің болашақ мамандығым&raquo; тақырыбындағы үш үзінді жіберді. Соның біреуін жаттығу үшін мұғалім өзі жасанды интеллектпен жаздырған. Қайсысы екенін тауып, себебін түсіндіріңіз.</p>
+  </div>
+
+  <div class="desktop">
+    <div class="icon-dock">
+      <div class="dock-row"><div class="dock-icon" onclick="toggleWindow('classWin')"><div class="glyph">💬<span class="badge">1</span></div><span class="lbl">Class Connect</span></div></div>
+      <div class="dock-row"><div class="dock-icon disabled"><div class="glyph">✉️</div><span class="lbl">пошта</span></div></div>
+      <div class="dock-row"><div class="dock-icon disabled"><div class="glyph">🌐</div><span class="lbl">браузер</span></div></div>
+    </div>
+
+    <div class="windows-area">
+      <div class="win-row">
+
+        <!-- CHAT WINDOW -->
+        <div class="win chat wide" id="classWin">
+          <div class="titlebar"><span>💬</span>Class Connect — 8 &laquo;Ә&raquo; сыныбы<div class="dot-btn" onclick="closeWindow('classWin')"></div></div>
+          <div class="content">
+
+            <div class="msg-row">
+              <div class="avatar" style="background:var(--avatar-gray)">ГМ</div>
+              <div><div class="who">Гүлнар мұғалім</div><div class="bubble">Балалар, жасанды интеллект мәтінін тани білу дағдысын жаттықтырайық. Төменде &laquo;Менің болашақ мамандығым&raquo; тақырыбына үш қысқа үзінді бар: соның екеуі — сыныптастарың Дана мен Ерболдың өз үй тапсырмалары, ал біреуі — жаттығу үшін мен жасанды интеллектке жаздырған мәтін. Қайсысын ЖИ жазғанын тауып, себебін түсіндіріңдер.</div></div>
+            </div>
+
+            <div class="composer" style="margin-top:6px;">
+              <div class="field">
+                <label style="color:var(--ink);font-weight:800;">Үзінді 1</label>
+                <div style="background:#fff;border:1px solid #d9dee5;border-radius:4px;padding:10px 12px;font-size:12.5px;font-style:italic;">
+                  &laquo;Мен дәрігер болғым келеді, өйткені әжем — терапевт, кішкентайымда оның емханасына жиі барып, ол адамдарға қалай көмектесетінін көрдім. Бір күні қолым сынып, дәл сол емханада гипс салдырдым, сонда мен де осылай пайдалы болғым келді деп ойладым.&raquo;
+                </div>
+                <select id="j1" style="margin-top:6px;">
+                  <option value="">— осы үзінді кім жазды? —</option>
+                  <option value="human">Адам жазған</option>
+                  <option value="ai">ЖИ жазған</option>
+                  <option value="unsure">Сенімді емеспін</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label style="color:var(--ink);font-weight:800;">Үзінді 2</label>
+                <div style="background:#fff;border:1px solid #d9dee5;border-radius:4px;padding:10px 12px;font-size:12.5px;font-style:italic;">
+                  &laquo;Дәрігерлік мамандықтың маңыздылығы бүгінгі заманауи әлемде өте зор. Бір жағынан, дәрігер болу — адамдарға көмектесудің тамаша тәсілі. Екінші жағынан, бұл мамандық көп жауапкершілік пен ұзақ оқуды талап етеді. Қорытындылай келе, дәрігерлік — қиын, бірақ құрметті мамандық болып саналады.&raquo;
+                </div>
+                <select id="j2" style="margin-top:6px;">
+                  <option value="">— осы үзінді кім жазды? —</option>
+                  <option value="human">Адам жазған</option>
+                  <option value="ai">ЖИ жазған</option>
+                  <option value="unsure">Сенімді емеспін</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label style="color:var(--ink);font-weight:800;">Үзінді 3</label>
+                <div style="background:#fff;border:1px solid #d9dee5;border-radius:4px;padding:10px 12px;font-size:12.5px;font-style:italic;">
+                  &laquo;Ұшқыш болғым келеді. 5-сыныпта әкем мені әуежайға апарғанда, ұшақтардың көкте қалай көтерілетінін көріп қатты таңданғаным әлі есімде. Содан бері әр ұшақ дауысын естігенде жоғары қараймын. Тілім жақсы емес шығар, бірақ армандауға болады ғой.&raquo;
+                </div>
+                <select id="j3" style="margin-top:6px;">
+                  <option value="">— осы үзінді кім жазды? —</option>
+                  <option value="human">Адам жазған</option>
+                  <option value="ai">ЖИ жазған</option>
+                  <option value="unsure">Сенімді емеспін</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="explain3">Қайсысын ЖИ жазғанын қалай түсіндіңіз? Нақты тілдік белгілерге сүйеніп жазыңыз (≤ 60 сөз):</label>
+                <textarea id="explain3" rows="3"></textarea>
+                <div class="wordcount" id="wc3">0 / 60 сөз</div>
+              </div>
+
+              <div class="field">
+                <label for="reflect3">Бұл дағды (ЖИ мәтінін тани білу) оқушылар үшін неге маңызды? (≤ 40 сөз)</label>
+                <textarea id="reflect3" rows="2"></textarea>
+                <div class="wordcount" id="wc3b">0 / 40 сөз</div>
+              </div>
+
+              <div class="send-row"><button class="send-btn" onclick="scoreItem3()" title="Жіберу">➤</button></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STICKY INSTRUCTIONS -->
+        <div class="sticky-panel">
+          <span class="tag">Тапсырма</span>
+          <ul>
+            <li>Үш үзіндінің әрқайсысын оқып, кім жазғанын белгілеңіз.</li>
+            <li>Жасанды интеллект жазған үзіндіні тапқаныңызды нақты тілдік белгілермен дәлелдеңіз.</li>
+            <li>Бұл дағдының неге маңызды екенін қысқаша түсіндіріңіз.</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="system-bar">
+      <span class="sb-icon">▤</span>
+      <span class="sb-icon">🔍</span>
+      <span class="sb-clock">09:15</span>
+    </div>
+  </div>
+
+  <div class="feedback hidden" id="feedback3">
+    <div class="fb-head" id="fbHead3">Пікір</div>
+    <div class="fb-body" id="fbBody3">
+      <div class="assess-loading"><div class="spinner"></div> ЖИ бағалаушысы жауапты тексеріп жатыр...</div>
+    </div>
+  </div>
+
+</div>
+
+<footer class="disclaimer">OECD-дің PISA 2029 МАИЛ бағалау аясының алғашқы жобасына негізделген бейресми, көрнекілік мысал. Барлық есімдер мен үзінділер — оқу мақсатында ойдан шығарылған. Бұл нұсқада жауаптар Claude API (Anthropic) арқылы автоматты бағаланады.</footer>
+
+<script src="script.js"></script>
+<script>
+const RUBRIC_3 = [
+  {level:"High", text:"Оқушы алуан түрлі, сенімді дерек көздері мен көзқарастарды құзыретті түрде іздейді әрі бағалайды, медиа/ЖИ құралдарының тетіктері мен бейімдерін сыни тұрғыда талдайды және растама бейімін ескере отырып, жан-жақты, негізделген түсінік қалыптастырады."},
+  {level:"Intermediate", text:"Оқушы ақпаратты талдау мен бағалауда сенімділік, бейім және сыртқы әсерлерді біледі, көлденең оқу жүргізуде танысулық көрсетеді және дұрыс ақпараттың адастыратындай түрде берілуін анықтайды."},
+  {level:"Low", text:"Оқушы әртүрлі медианың сенімділігі мен ниетін бағалауда негізгі стратегияларды қолданады және цифрлық медиа мен ЖИ жасаған хабарламалардың дәлдігі мен ниетін сұрақ ретінде қою маңыздылығын түсінеді."}
+];
+
+async function scoreItem3(){
+  const j1 = document.getElementById('j1').value;
+  const j2 = document.getElementById('j2').value;
+  const j3 = document.getElementById('j3').value;
+  const explanation = document.getElementById('explain3').value.trim();
+  const reflect = document.getElementById('reflect3').value.trim();
+
+  const fb = document.getElementById('feedback3');
+  fb.classList.remove('hidden');
+
+  if(isEffectivelyEmpty(j1, j2, j3, explanation, reflect)){
+    saveResult('mail_item3_result', {level:'Low', reasons:['Жауап толтырылмады немесе барлық өрістер бос қалды.']});
+    renderFeedback3('Low', ['Жауап толтырылмады немесе барлық негізгі өрістер бос қалды — бағалау үшін кемінде бір мазмұнды жауап қажет.']);
+    fb.scrollIntoView({behavior:'smooth', block:'start'});
+    return;
+  }
+
+  document.getElementById('fbBody3').innerHTML = '<div class="assess-loading"><div class="spinner"></div> ЖИ бағалаушысы жауапты тексеріп жатыр...</div>';
+  fb.scrollIntoView({behavior:'smooth', block:'start'});
+
+  try{
+    const result = await assessWithClaude({
+      itemTitle: "Қайсысын ЖИ жазды? (ЖИ мәтінін анықтау)",
+      competence: "Analyse and Evaluate (Талдау және бағалау)",
+      scenario: "Оқушы «Менің болашақ мамандығым» тақырыбындағы үш үзіндіні (екеуі — нақты оқушылардікі, біреуі — жаттығу үшін мұғалім қосқан ЖИ жазған мәтін) оқып, қайсысы ЖИ жазғанын нақты тілдік белгілерге сүйеніп анықтауы керек (Үзінді 3 — ЖИ жазған, себебі: жалпылама, «бір жағынан...екінші жағынан» құрылымы, жеке анекдоттың жоқтығы, тым теңгерімді әрі әсерсіз тон).",
+      rubric: RUBRIC_3,
+      responses: {
+        "1-үзіндіге берген бағасы (дұрыс жауап: адам жазған)": j1 || "(таңдалмаған)",
+        "2-үзіндіге берген бағасы (дұрыс жауап: ЖИ жазған)": j2 || "(таңдалмаған)",
+        "3-үзіндіге берген бағасы (дұрыс жауап: адам жазған)": j3 || "(таңдалмаған)",
+        "Тілдік белгілерге негізделген түсіндірмесі": explanation || "(жазылмаған)",
+        "Дағдының маңыздылығы туралы рефлексиясы": reflect || "(жазылмаған)"
+      }
+    });
+    saveResult('mail_item3_result', {level: result.level, reasons: result.reasons});
+    renderFeedback3(result.level, result.reasons, result._local);
+  } catch(e){
+    document.getElementById('fbBody3').innerHTML = '<div class="assess-error">Бағалау кезінде қате шықты: '+e.message+'</div>';
+  }
+}
+
+function renderFeedback3(level, reasons, isLocal){
+  document.getElementById('fbHead3').style.background = isLocal ? '#6b7280' : (level==='High' ? 'var(--green)' : level==='Intermediate' ? 'var(--orange-light)' : 'var(--gold)');
+  document.getElementById('fbHead3').textContent = isLocal ? 'Пікір — ЖЕРГІЛІКТІ ДЕМО (Claude API емес)' : 'Пікір — Талдау және бағалау (Claude API бағалады)';
+  const levelKK = {High:'Жоғары', Intermediate:'Орта', Low:'Төмен'}[level] || level;
+
+  let html = '<p>Жауаптарыңызға сүйенсек, сіздің жауабыңыз мына деңгейге сәйкес келеді: <span class="level-pill '+level+'">'+levelKK+'</span></p>';
+  html += '<ul class="reasons">';
+  reasons.forEach(r=>{ html += '<li>'+r+'</li>'; });
+  html += '</ul>';
+  html += '<p style="font-size:12.5px;color:var(--muted);margin-top:14px;"><strong>Толық бағалау критерийі</strong>:</p>';
+  RUBRIC_3.forEach(r=>{
+    html += '<div class="rubric-row'+(r.level===level?' match':'')+'"><div class="lvl">'+r.level+'</div><p>'+r.text+'</p></div>';
+  });
+  html += '<div style="text-align:right;margin-top:16px;"><a class="btn orange" href="results.html">Толық нәтижелерді көру →</a></div>';
+  document.getElementById('fbBody3').innerHTML = html;
+}
+
+bindWordCounter('explain3','wc3',60);
+bindWordCounter('reflect3','wc3b',40);
+</script>
+</body>
+</html>
